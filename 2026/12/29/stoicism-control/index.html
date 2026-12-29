@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>斯多葛主义：把注意力放回你能控制的事 | EVANGELION</title>
+  <meta name="description" content="从爱比克泰德的控制二分法出发，理解斯多葛主义如何区分能控制与不能控制之事，在不确定的世界里保持清醒、行动与平静。">
+  <meta name="keywords" content="EVA, AI, 大模型, LLM, Agent, RAG, Transformer, 深度学习">
+  <meta name="author" content="Lawliet Lee">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="斯多葛主义：把注意力放回你能控制的事 | EVANGELION">
+  <meta property="og:description" content="从爱比克泰德的控制二分法出发，理解斯多葛主义如何区分能控制与不能控制之事，在不确定的世界里保持清醒、行动与平静。">
+  <meta property="og:site_name" content="EVANGELION">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="EVANGELION" href="/atom.xml">
+  
+<link rel="stylesheet" href="/css/eva-ai.css">
+
+  
+<link rel="stylesheet" href="/css/eva-pages.css">
+
+  
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+</head>
+
+<body class="page-post">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  
+  <div class="read-progress" aria-hidden="true"><div class="read-fill" id="read-fill"></div></div>
+  
+  
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="EVANGELION 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">EVANGELION</span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/archives/">归档</a>
+      <a class="nav-link" href="/categories/">分类</a>
+      <a class="nav-link" href="/tags/">标签</a>
+      <a class="nav-link nav-link-nerv" href="/nerv/">NERV</a>
+      <a class="nav-link nav-link-eva08" href="/unit-08/">EVA-08</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>
+  <div class="site-shell">
+    <main class="site-main">
+<article class="post-shell">
+  <header class="post-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">HOME</a><span>/</span>
+      <a href="/archives/">LOG</a><span>/</span>
+      <span class="crumb-current">斯多葛主义：把注意力放回你能控制的事</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot"></span> TRANSMISSION // 2026-12-29 14:28
+      <span class="chip chip-purple">ENCRYPTED LOG</span>
+    </div>
+    <h1 class="post-title" data-text="斯多葛主义：把注意力放回你能控制的事">斯多葛主义：把注意力放回你能控制的事</h1>
+    <div class="post-hud">
+      <div class="hud-cell"><span class="hud-key">DATE</span><span class="hud-val">2026.12.29</span></div>
+      <div class="hud-cell"><span class="hud-key">CHARS</span><span class="hud-val">1028</span></div>
+      <div class="hud-cell"><span class="hud-key">READ</span><span class="hud-val">~3 MIN</span></div>
+      <div class="hud-cell"><span class="hud-key">STATUS</span><span class="hud-val text-green">DECRYPTED</span></div>
+    </div>
+    
+    <div class="post-taxonomy">
+      <div class="tax-group">
+        <span class="tax-label">CAT</span>
+        <a class="cat-chip" href="/categories/%E5%93%B2%E5%AD%A6/">哲学</a>
+      </div>
+      <div class="tax-group">
+        <span class="tax-label">TAGS</span>
+        <a class="tag-chip" href="/tags/%E5%93%B2%E5%AD%A6/"># 哲学</a><a class="tag-chip" href="/tags/%E6%96%AF%E5%A4%9A%E8%91%9B/"># 斯多葛</a><a class="tag-chip" href="/tags/%E6%8E%A7%E5%88%B6%E4%BA%8C%E5%88%86%E6%B3%95/"># 控制二分法</a><a class="tag-chip" href="/tags/%E6%83%85%E7%BB%AA%E7%AE%A1%E7%90%86/"># 情绪管理</a>
+      </div>
+    </div>
+    
+  </header>
+
+  <div class="post-layout">
+    <aside class="post-aside" aria-hidden="true">
+      <div class="aside-sticky">
+        <div class="aside-label">AT FIELD</div>
+        <svg class="aside-hex" viewBox="0 0 120 120">
+          <polygon points="60,8 105,34 105,86 60,112 15,86 15,34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="60,28 86,43 86,77 60,92 34,77 34,43" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="60" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="52" stroke="currentColor" stroke-width="1"/>
+          <line x1="60" y1="68" x2="60" y2="100" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div class="aside-readout"><span>SYNC</span><b id="post-sync">0.0%</b></div>
+        <div class="aside-line"></div>
+        <div class="aside-meta">ENTRY<br><b>2026</b></div>
+      </div>
+    </aside>
+    <div class="post-content markdown-body" id="post-content">
+      <blockquote>
+<p>有些事在我们控制之中，有些不在。判断、意愿、行动在我们之中；身体、财产、名声、职位不在我们之中。 ——爱比克泰德《手册》</p>
+</blockquote>
+<p>斯多葛主义常被误解为压抑情绪、冷漠无情或消极“躺平”，但它原本是一套强调<strong>清醒判断、承担责任与积极行动</strong>的生活哲学。对今天的焦虑与不确定，它依然有很强的现实针对性。</p>
+<h2 id="一、控制二分法"><a href="#一、控制二分法" class="headerlink" title="一、控制二分法"></a>一、控制二分法</h2><p>爱比克泰德把世界分成两类：</p>
+<p><strong>我们能控制的：</strong></p>
+<ul>
+<li>自己的判断与看法；</li>
+<li>自己的意愿与选择；</li>
+<li>自己的行动与努力；</li>
+<li>自己如何回应他人的评价。</li>
+</ul>
+<p><strong>我们不能控制的：</strong></p>
+<ul>
+<li>别人的想法与情绪；</li>
+<li>已经发生的事；</li>
+<li>大多数结果与他人的决定；</li>
+<li>身体条件、财富、名声的最终归属。</li>
+</ul>
+<p>很多痛苦，来自把大量精力耗在不可控之事上，同时忽略了真正可以改变的判断与行动。</p>
+<h2 id="二、情绪不是敌人，判断才是"><a href="#二、情绪不是敌人，判断才是" class="headerlink" title="二、情绪不是敌人，判断才是"></a>二、情绪不是敌人，判断才是</h2><p>斯多葛并不主张麻木。他们区分了事件与对事件的解释：当一件事发生，我们先形成判断，再由判断产生情绪。</p>
+<p>例如，被否定时：</p>
+<blockquote>
+<p>事实：别人没有采纳我的方案。<br>判断：这意味着我很无能，所有人都看不起我。<br>情绪：羞耻、愤怒、焦虑。</p>
+</blockquote>
+<p>斯多葛练习的不是否认感受，而是检视判断是否准确、是否有助于行动。「这个决定不理想」与「我整个人都失败」是两回事。</p>
+<h2 id="三、三种经典练习"><a href="#三、三种经典练习" class="headerlink" title="三、三种经典练习"></a>三、三种经典练习</h2><p><strong>1. 消极想象。</strong> 不是悲观，而是短暂地想象失去某些习以为常的东西：健康、关系、安稳的今天。这能让我们重新看见已经拥有的东西，并提前做好心理准备。</p>
+<p><strong>2. 区分目标与结果。</strong> 你可以把「尽最大努力完成这次演讲」作为目标，而不是把「所有人都喜欢我」作为目标。前者可控，后者不可控。</p>
+<p><strong>3. 每日复盘。</strong> 马可·奥勒留在《沉思录》中不断提醒自己：今天哪里做得好，哪里被情绪带走，明天可以如何不同。</p>
+<h2 id="四、斯多葛不是「什么都不在乎」"><a href="#四、斯多葛不是「什么都不在乎」" class="headerlink" title="四、斯多葛不是「什么都不在乎」"></a>四、斯多葛不是「什么都不在乎」</h2><p>现代流行文化里常把斯多葛等同于「情绪稳定」「不动感情」，但真正的斯多葛强调：</p>
+<ul>
+<li>你不是因为冷漠而不在意，而是因为清醒，把爱和行动放在真实的人与事上；</li>
+<li>你不能控制结果，但可以承担责任；</li>
+<li>平静不是逃避现实，而是面对现实后依然选择行动。</li>
+</ul>
+<p>马可·奥勒留是一国皇帝，每天处理战争、瘟疫与政治纷争；他的斯多葛不是退隐，而是在极端压力中保持清明。</p>
+<h2 id="五、一个可以立刻用的练习"><a href="#五、一个可以立刻用的练习" class="headerlink" title="五、一个可以立刻用的练习"></a>五、一个可以立刻用的练习</h2><p>当你感到焦虑时，拿一张纸分两栏：</p>
+<ul>
+<li>左栏：此刻我能做的一个具体行动；</li>
+<li>右栏：我暂时无法控制的部分。</li>
+</ul>
+<p>然后只做左栏里最小的那一步。如果右栏让你一直反刍，就提醒自己：那不是我此刻的战场。</p>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>斯多葛的智慧不在于让人变得无坚不摧，而在于把注意力从「世界必须按我想要的方式运行」转回「我如何回应世界」。</p>
+<blockquote>
+<p>把能控制的做到最好，把不能控制的交给时间。这不是认命，而是一种负责任的自由。</p>
+</blockquote>
+
+    </div>
+  </div>
+
+  <nav class="post-nav" aria-label="上下篇">
+    
+      <span class="post-nav-link disabled"><span class="nav-dir">← PREVIOUS LOG</span><span class="nav-title">// NO SIGNAL</span></span>
+    
+    
+      <a class="post-nav-link next" href="/2026/12/29/sartre-existence-essence/">
+        <span class="nav-dir">NEXT LOG →</span>
+        <span class="nav-title">存在先于本质：萨特与自我塑造的自由</span>
+      </a>
+    
+  </nav>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote">江畔何人初见月，江月何年初照人。</p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/archives/">归档</a></li>
+        <li><a href="/categories/">分类</a></li>
+        <li><a href="/tags/">标签</a></li>
+        <li><a href="/nerv/">NERV 指令中枢</a></li>
+        <li><a href="/unit-08/">EVA-08 × 真希波</a></li>
+        <li><a href="/about/">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+        <li><span class="dot-pink">●</span> EVA-08: <span class="text-pink">MARI READY</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lawliet Lee</span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = {"terminalLines":["INITIALIZING MAGI SYSTEM ... OK","LOADING NEURAL WEIGHTS: 10.7B PARAMS ... OK","A.T. FIELD GENERATOR: DEPLOYED","SYNC RATIO 98.7% — WELCOME TO EVANGELION // AI","PATTERN: BLUE — ALL SYSTEMS NOMINAL"]};
+  </script>
+  
+<script src="/js/eva-ai.js"></script>
+
+  
+<script src="/js/eva-pages.js"></script>
+
+  
+<script src="/js/eva-unit08.js"></script>
+
+</body>
+</html>

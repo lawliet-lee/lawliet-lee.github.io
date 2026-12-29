@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>存在先于本质：萨特与自我塑造的自由 | EVANGELION</title>
+  <meta name="description" content="理解萨特「存在先于本质」的含义：人被抛入世界，没有预先写好的剧本，因此不得不自由，也不得不为自己承担责任。">
+  <meta name="keywords" content="EVA, AI, 大模型, LLM, Agent, RAG, Transformer, 深度学习">
+  <meta name="author" content="Lawliet Lee">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="存在先于本质：萨特与自我塑造的自由 | EVANGELION">
+  <meta property="og:description" content="理解萨特「存在先于本质」的含义：人被抛入世界，没有预先写好的剧本，因此不得不自由，也不得不为自己承担责任。">
+  <meta property="og:site_name" content="EVANGELION">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="EVANGELION" href="/atom.xml">
+  
+<link rel="stylesheet" href="/css/eva-ai.css">
+
+  
+<link rel="stylesheet" href="/css/eva-pages.css">
+
+  
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+</head>
+
+<body class="page-post">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  
+  <div class="read-progress" aria-hidden="true"><div class="read-fill" id="read-fill"></div></div>
+  
+  
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="EVANGELION 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">EVANGELION</span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/archives/">归档</a>
+      <a class="nav-link" href="/categories/">分类</a>
+      <a class="nav-link" href="/tags/">标签</a>
+      <a class="nav-link nav-link-nerv" href="/nerv/">NERV</a>
+      <a class="nav-link nav-link-eva08" href="/unit-08/">EVA-08</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>
+  <div class="site-shell">
+    <main class="site-main">
+<article class="post-shell">
+  <header class="post-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">HOME</a><span>/</span>
+      <a href="/archives/">LOG</a><span>/</span>
+      <span class="crumb-current">存在先于本质：萨特与自我塑造的自由</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot"></span> TRANSMISSION // 2026-12-29 14:25
+      <span class="chip chip-purple">ENCRYPTED LOG</span>
+    </div>
+    <h1 class="post-title" data-text="存在先于本质：萨特与自我塑造的自由">存在先于本质：萨特与自我塑造的自由</h1>
+    <div class="post-hud">
+      <div class="hud-cell"><span class="hud-key">DATE</span><span class="hud-val">2026.12.29</span></div>
+      <div class="hud-cell"><span class="hud-key">CHARS</span><span class="hud-val">1153</span></div>
+      <div class="hud-cell"><span class="hud-key">READ</span><span class="hud-val">~4 MIN</span></div>
+      <div class="hud-cell"><span class="hud-key">STATUS</span><span class="hud-val text-green">DECRYPTED</span></div>
+    </div>
+    
+    <div class="post-taxonomy">
+      <div class="tax-group">
+        <span class="tax-label">CAT</span>
+        <a class="cat-chip" href="/categories/%E5%93%B2%E5%AD%A6/">哲学</a>
+      </div>
+      <div class="tax-group">
+        <span class="tax-label">TAGS</span>
+        <a class="tag-chip" href="/tags/%E5%AD%98%E5%9C%A8%E4%B8%BB%E4%B9%89/"># 存在主义</a><a class="tag-chip" href="/tags/%E5%93%B2%E5%AD%A6/"># 哲学</a><a class="tag-chip" href="/tags/%E8%90%A8%E7%89%B9/"># 萨特</a><a class="tag-chip" href="/tags/%E8%87%AA%E7%94%B1/"># 自由</a>
+      </div>
+    </div>
+    
+  </header>
+
+  <div class="post-layout">
+    <aside class="post-aside" aria-hidden="true">
+      <div class="aside-sticky">
+        <div class="aside-label">AT FIELD</div>
+        <svg class="aside-hex" viewBox="0 0 120 120">
+          <polygon points="60,8 105,34 105,86 60,112 15,86 15,34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="60,28 86,43 86,77 60,92 34,77 34,43" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="60" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="52" stroke="currentColor" stroke-width="1"/>
+          <line x1="60" y1="68" x2="60" y2="100" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div class="aside-readout"><span>SYNC</span><b id="post-sync">0.0%</b></div>
+        <div class="aside-line"></div>
+        <div class="aside-meta">ENTRY<br><b>2026</b></div>
+      </div>
+    </aside>
+    <div class="post-content markdown-body" id="post-content">
+      <blockquote>
+<p>人首先存在，遭遇自己，在世界上涌现，然后才给自己下定义。 ——让-保罗·萨特《存在主义是一种人道主义》</p>
+</blockquote>
+<p>「存在先于本质」是萨特存在主义最著名的命题。要理解它，可以先比较一样人造物和一个人。</p>
+<h2 id="一、从裁纸刀到人"><a href="#一、从裁纸刀到人" class="headerlink" title="一、从裁纸刀到人"></a>一、从裁纸刀到人</h2><p>一把裁纸刀在被制造出来之前，工匠心里已经有了它的概念和用途：它是什么、用来做什么，先于它的实际存在。这就是「本质先于存在」。</p>
+<p>但人不同。人没有一位预先设计好蓝图的造物主，也没有一个写在出生之前的固定剧本。人先存在，然后通过自己的选择、行动和关系，逐渐成为某个人。</p>
+<p>这意味着：<strong>你不是一个等待被发现的本体，而是在行动中不断被塑造的过程。</strong></p>
+<h2 id="二、被迫的自由"><a href="#二、被迫的自由" class="headerlink" title="二、被迫的自由"></a>二、被迫的自由</h2><p>萨特说，人是「被迫自由的」。你没有选择出生，没有选择所处的时代、家庭和身体条件，但只要活着，就不得不面对选择：做什么、成为什么样的人、如何回应处境。</p>
+<p>即使选择「不选择」，也是一种选择。</p>
+<p>这份自由并不轻松。它带来的是<strong>焦虑</strong>：既然没有标准答案，既然我必须为自己的选择负责，我怎么能确定自己选对了？</p>
+<h2 id="三、自欺：假装自己没有选择"><a href="#三、自欺：假装自己没有选择" class="headerlink" title="三、自欺：假装自己没有选择"></a>三、自欺：假装自己没有选择</h2><p>面对自由的重负，人很容易逃进「自欺」。自欺不是简单地撒谎，而是把自己当成一个固定不变的对象，用身份、角色或环境来推卸选择的重量。</p>
+<ul>
+<li>「我天生就是拖延的人。」——把选择说成性格。</li>
+<li>「我别无选择，只能听家里的。」——把一处压力说成全部现实。</li>
+<li>「大家都这样，我也只能这样。」——把从众说成命运。</li>
+</ul>
+<p>萨特并不是否认社会条件的力量，而是提醒我们：<strong>在任何处境中，仍然存在我如何回应处境的余地。</strong></p>
+<h2 id="四、本真性与他人的目光"><a href="#四、本真性与他人的目光" class="headerlink" title="四、本真性与他人的目光"></a>四、本真性与他人的目光</h2><p>萨特强调，人是在与他人的关系中存在的。他人的目光会把我对象化：别人看我，把我变成「某类人」「某个角色」。这不全是坏事，但如果我们完全活在别人的定义里，就会失去自己的可能性。</p>
+<p>他晚年作品《禁闭》中的台词「他人即地狱」，常被误读为「人际关系很糟糕」。更准确的理解是：如果一个人彻底依赖他人的评价来确定自己，他人的目光就会变成一座封闭的监狱。</p>
+<h2 id="五、自由与责任"><a href="#五、自由与责任" class="headerlink" title="五、自由与责任"></a>五、自由与责任</h2><p>萨特的自由不是为所欲为。正因为每个人都在选择「人应该成为什么样的人」，他的选择就不仅仅关乎自己，也带有对人类的某种示范责任。</p>
+<p>你可以说：我选择诚实、选择承担、选择不把他人的痛苦当作理所当然。这些选择在某种程度上表达了你认为「人应该如此」。</p>
+<h2 id="六、对萨特的一个批评"><a href="#六、对萨特的一个批评" class="headerlink" title="六、对萨特的一个批评"></a>六、对萨特的一个批评</h2><p>存在主义也因其过度强调个体自由而受到批评：它有时低估了结构性不平等、贫困、疾病与历史条件对选择的限制。后来的萨特本人也更多讨论社会与政治条件。</p>
+<p>因此，更平衡的理解是：<strong>自由不是无限的，而是在具体处境中不断争取的空间。</strong> 承认限制，同时拒绝把限制变成全部。</p>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>萨特给现代人的提醒是：你可以不是过去定义的那个自己。这个提醒既残酷又宽慰。残酷在于无人能替你负责；宽慰在于，任何时候，你都还可以重新选择下一步。</p>
+<blockquote>
+<p>重要的不是别人把你变成什么，而是你如何回应自己已经被抛入的处境。</p>
+</blockquote>
+
+    </div>
+  </div>
+
+  <nav class="post-nav" aria-label="上下篇">
+    
+      <a class="post-nav-link prev" href="/2026/12/29/stoicism-control/">
+        <span class="nav-dir">← PREVIOUS LOG</span>
+        <span class="nav-title">斯多葛主义：把注意力放回你能控制的事</span>
+      </a>
+    
+    
+      <a class="post-nav-link next" href="/2026/12/29/plato-allegory-cave/">
+        <span class="nav-dir">NEXT LOG →</span>
+        <span class="nav-title">洞穴之外：柏拉图《理想国》中的认知与自由</span>
+      </a>
+    
+  </nav>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote">江畔何人初见月，江月何年初照人。</p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/archives/">归档</a></li>
+        <li><a href="/categories/">分类</a></li>
+        <li><a href="/tags/">标签</a></li>
+        <li><a href="/nerv/">NERV 指令中枢</a></li>
+        <li><a href="/unit-08/">EVA-08 × 真希波</a></li>
+        <li><a href="/about/">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+        <li><span class="dot-pink">●</span> EVA-08: <span class="text-pink">MARI READY</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lawliet Lee</span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = {"terminalLines":["INITIALIZING MAGI SYSTEM ... OK","LOADING NEURAL WEIGHTS: 10.7B PARAMS ... OK","A.T. FIELD GENERATOR: DEPLOYED","SYNC RATIO 98.7% — WELCOME TO EVANGELION // AI","PATTERN: BLUE — ALL SYSTEMS NOMINAL"]};
+  </script>
+  
+<script src="/js/eva-ai.js"></script>
+
+  
+<script src="/js/eva-pages.js"></script>
+
+  
+<script src="/js/eva-unit08.js"></script>
+
+</body>
+</html>

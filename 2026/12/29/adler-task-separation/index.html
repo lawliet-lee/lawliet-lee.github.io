@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>课题分离与阿德勒心理学：什么叫「被讨厌的勇气」 | EVANGELION</title>
+  <meta name="description" content="从阿德勒心理学出发，梳理目的论、课题分离、被讨厌的勇气与共同体感觉，以及这套理论真正有用和容易被误解的地方。">
+  <meta name="keywords" content="EVA, AI, 大模型, LLM, Agent, RAG, Transformer, 深度学习">
+  <meta name="author" content="Lawliet Lee">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="课题分离与阿德勒心理学：什么叫「被讨厌的勇气」 | EVANGELION">
+  <meta property="og:description" content="从阿德勒心理学出发，梳理目的论、课题分离、被讨厌的勇气与共同体感觉，以及这套理论真正有用和容易被误解的地方。">
+  <meta property="og:site_name" content="EVANGELION">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="EVANGELION" href="/atom.xml">
+  
+<link rel="stylesheet" href="/css/eva-ai.css">
+
+  
+<link rel="stylesheet" href="/css/eva-pages.css">
+
+  
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+</head>
+
+<body class="page-post">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  
+  <div class="read-progress" aria-hidden="true"><div class="read-fill" id="read-fill"></div></div>
+  
+  
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="EVANGELION 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">EVANGELION</span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/archives/">归档</a>
+      <a class="nav-link" href="/categories/">分类</a>
+      <a class="nav-link" href="/tags/">标签</a>
+      <a class="nav-link nav-link-nerv" href="/nerv/">NERV</a>
+      <a class="nav-link nav-link-eva08" href="/unit-08/">EVA-08</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>
+  <div class="site-shell">
+    <main class="site-main">
+<article class="post-shell">
+  <header class="post-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">HOME</a><span>/</span>
+      <a href="/archives/">LOG</a><span>/</span>
+      <span class="crumb-current">课题分离与阿德勒心理学：什么叫「被讨厌的勇气」</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot"></span> TRANSMISSION // 2026-12-29 14:05
+      <span class="chip chip-purple">ENCRYPTED LOG</span>
+    </div>
+    <h1 class="post-title" data-text="课题分离与阿德勒心理学：什么叫「被讨厌的勇气」">课题分离与阿德勒心理学：什么叫「被讨厌的勇气」</h1>
+    <div class="post-hud">
+      <div class="hud-cell"><span class="hud-key">DATE</span><span class="hud-val">2026.12.29</span></div>
+      <div class="hud-cell"><span class="hud-key">CHARS</span><span class="hud-val">1354</span></div>
+      <div class="hud-cell"><span class="hud-key">READ</span><span class="hud-val">~4 MIN</span></div>
+      <div class="hud-cell"><span class="hud-key">STATUS</span><span class="hud-val text-green">DECRYPTED</span></div>
+    </div>
+    
+    <div class="post-taxonomy">
+      <div class="tax-group">
+        <span class="tax-label">CAT</span>
+        <a class="cat-chip" href="/categories/%E5%BF%83%E7%90%86%E5%AD%A6/">心理学</a>
+      </div>
+      <div class="tax-group">
+        <span class="tax-label">TAGS</span>
+        <a class="tag-chip" href="/tags/%E9%98%BF%E5%BE%B7%E5%8B%92/"># 阿德勒</a><a class="tag-chip" href="/tags/%E8%AF%BE%E9%A2%98%E5%88%86%E7%A6%BB/"># 课题分离</a><a class="tag-chip" href="/tags/%E4%BA%BA%E9%99%85%E5%85%B3%E7%B3%BB/"># 人际关系</a><a class="tag-chip" href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/"># 心理学</a>
+      </div>
+    </div>
+    
+  </header>
+
+  <div class="post-layout">
+    <aside class="post-aside" aria-hidden="true">
+      <div class="aside-sticky">
+        <div class="aside-label">AT FIELD</div>
+        <svg class="aside-hex" viewBox="0 0 120 120">
+          <polygon points="60,8 105,34 105,86 60,112 15,86 15,34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="60,28 86,43 86,77 60,92 34,77 34,43" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="60" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="52" stroke="currentColor" stroke-width="1"/>
+          <line x1="60" y1="68" x2="60" y2="100" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div class="aside-readout"><span>SYNC</span><b id="post-sync">0.0%</b></div>
+        <div class="aside-line"></div>
+        <div class="aside-meta">ENTRY<br><b>2026</b></div>
+      </div>
+    </aside>
+    <div class="post-content markdown-body" id="post-content">
+      <blockquote>
+<p>人的烦恼，归根结底都是人际关系的烦恼。这句话听起来有些绝对，却准确点出了阿德勒心理学最关心的问题：我们如何在他人、期待与评价之间，仍然保有自己。</p>
+</blockquote>
+<p>阿德勒心理学（个体心理学）因《被讨厌的勇气》一书被大众熟知。它不把注意力放在「过去发生了什么」，而放在「现在的人想走向哪里」。这并不意味着过去不重要，而是拒绝把过去当成无法改变的判决书。</p>
+<h2 id="一、原因论与目的论：换一个提问方式"><a href="#一、原因论与目的论：换一个提问方式" class="headerlink" title="一、原因论与目的论：换一个提问方式"></a>一、原因论与目的论：换一个提问方式</h2><p>传统的精神分析式思考常问：<strong>你现在这样，是因为过去发生了什么？</strong> 这被称为原因论。它有助于理解创伤，但有时也会让人停留在「因为过去，所以我做不到」。</p>
+<p>阿德勒提出目的论：<strong>你现在这样做，是为了达到什么目的？</strong> 例如，一个人说自己不敢社交，原因论会追问童年经历；目的论则会问：不敢社交帮你回避了什么？也许是被拒绝的风险，也许是必须面对「真实的自己」。</p>
+<p>目的论不是指责受害者，也不是否定创伤，而是把改变的可能性还给当下。</p>
+<h2 id="二、课题分离：谁的后果由谁承担"><a href="#二、课题分离：谁的后果由谁承担" class="headerlink" title="二、课题分离：谁的后果由谁承担"></a>二、课题分离：谁的后果由谁承担</h2><p>课题分离是阿德勒心理学中最实用的工具。判断一件事属于谁的课题，只需问一个问题：<strong>这个选择带来的直接后果，最终由谁承担？</strong></p>
+<ul>
+<li>孩子是否认真写作业，后果主要由孩子承担，这是孩子的课题；父母可以提供的支持和边界，是父母的课题。</li>
+<li>别人的评价和情绪，最终由别人承担，这是别人的课题；我如何表达、如何行动，是我的课题。</li>
+<li>父母的期待是他们的人生议题；我是否按照期待生活，是我的人生选择。</li>
+</ul>
+<p>课题分离不等于冷漠，也不等于撒手不管。它强调的是：在尊重他人自主性的同时，不为他人的情绪过度负责。</p>
+<h2 id="三、被讨厌的勇气：自由总是有代价的"><a href="#三、被讨厌的勇气：自由总是有代价的" class="headerlink" title="三、被讨厌的勇气：自由总是有代价的"></a>三、被讨厌的勇气：自由总是有代价的</h2><p>书名里的「被讨厌」，并不是鼓励人去冒犯别人，而是指一种能力：<strong>当你的选择不符合某些人的期待时，依然能承担被不喜欢、被误解的可能性。</strong></p>
+<p>如果一个人把「让所有人满意」当成生活准则，那么他的行动就会被外部评价牢牢牵引：选择专业要看亲戚怎么看，发一条动态要预判所有人会不会不高兴，甚至连沉默都在迎合。</p>
+<p>自由意味着：我知道你会失望，但我仍然愿意为我的选择负责。这不是自私，而是承认每个人都有自己的课题。</p>
+<h2 id="四、共同体感觉：从竞争走向合作"><a href="#四、共同体感觉：从竞争走向合作" class="headerlink" title="四、共同体感觉：从竞争走向合作"></a>四、共同体感觉：从竞争走向合作</h2><p>阿德勒并不主张孤立的个人主义。他提出的「共同体感觉」，指的是把自己视为共同体的一部分，关心他人、愿意贡献，同时不把他人当成竞争对手。</p>
+<p>这需要从<strong>纵向关系</strong>转向<strong>横向关系</strong>：</p>
+<ul>
+<li>纵向关系：上下级、评价、比较、「你不如我」或「我不如你」。</li>
+<li>横向关系：平等、尊重、鼓励。不是用「你真聪明」来评价对方，而是说「谢谢你的帮助」「你的努力我看到了」。</li>
+</ul>
+<p>当一个人感到自己对他人有价值时，自卑感往往就不再那么尖锐。</p>
+<h2 id="五、这套理论容易被误解的地方"><a href="#五、这套理论容易被误解的地方" class="headerlink" title="五、这套理论容易被误解的地方"></a>五、这套理论容易被误解的地方</h2><p>第一，<strong>课题分离不是切断关系</strong>。它要求的是分清责任，而不是筑墙。</p>
+<p>第二，<strong>目的论不是「想开点就好」</strong>。创伤、抑郁、焦虑都有真实的生理与心理基础，必要时需要专业治疗。阿德勒心理学更适合作为一种理解自我的框架，而不是替代治疗的万能处方。</p>
+<p>第三，<strong>结构性问题不能被心理学化</strong>。当困境来自不公的制度、贫困或暴力时，单纯改变心态既不现实，也会变成对弱者的苛责。</p>
+<h2 id="六、可以马上做的四件小事"><a href="#六、可以马上做的四件小事" class="headerlink" title="六、可以马上做的四件小事"></a>六、可以马上做的四件小事</h2><ol>
+<li>遇到人际焦虑时，写下：这件事的后果最终由谁承担？</li>
+<li>把「他怎么看我」改成「我真正想做什么」。</li>
+<li>不再用评价性语言鼓励别人，改说具体感谢。</li>
+<li>允许某个人对你失望，并观察：关系真的因此崩溃了吗？</li>
+</ol>
+<blockquote>
+<p>勇气不是没有恐惧，而是带着对被讨厌的可能，仍然选择自己认定的方向。</p>
+</blockquote>
+
+    </div>
+  </div>
+
+  <nav class="post-nav" aria-label="上下篇">
+    
+      <a class="post-nav-link prev" href="/2026/12/29/procrastination-emotion/">
+        <span class="nav-dir">← PREVIOUS LOG</span>
+        <span class="nav-title">拖延不是懒：从情绪调节看「明天再做」</span>
+      </a>
+    
+    
+      <a class="post-nav-link next" href="/2026/12/29/at-field-alignment/">
+        <span class="nav-dir">NEXT LOG →</span>
+        <span class="nav-title">AT Field 与 AI 对齐：EVA 教给我们的边界感</span>
+      </a>
+    
+  </nav>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote">江畔何人初见月，江月何年初照人。</p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/archives/">归档</a></li>
+        <li><a href="/categories/">分类</a></li>
+        <li><a href="/tags/">标签</a></li>
+        <li><a href="/nerv/">NERV 指令中枢</a></li>
+        <li><a href="/unit-08/">EVA-08 × 真希波</a></li>
+        <li><a href="/about/">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+        <li><span class="dot-pink">●</span> EVA-08: <span class="text-pink">MARI READY</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lawliet Lee</span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = {"terminalLines":["INITIALIZING MAGI SYSTEM ... OK","LOADING NEURAL WEIGHTS: 10.7B PARAMS ... OK","A.T. FIELD GENERATOR: DEPLOYED","SYNC RATIO 98.7% — WELCOME TO EVANGELION // AI","PATTERN: BLUE — ALL SYSTEMS NOMINAL"]};
+  </script>
+  
+<script src="/js/eva-ai.js"></script>
+
+  
+<script src="/js/eva-pages.js"></script>
+
+  
+<script src="/js/eva-unit08.js"></script>
+
+</body>
+</html>
