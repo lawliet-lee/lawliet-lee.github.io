@@ -7,6 +7,7 @@
   var bodyClass = is_home() ? 'page-home' : (is_post() ? 'page-post' : 'page-default');
   if (page.layout === 'nerv') bodyClass += ' page-nerv';
   if (page.layout === 'unit-08') bodyClass += ' page-unit08';
+  if (page.layout === 'gallery') bodyClass += ' page-gallery';
 %>
 <body class="<%= bodyClass %>">
   <div class="atmosphere" aria-hidden="true">
@@ -36,5 +37,6 @@
   <%- js('js/eva-ai.js') %>
   <%- js('js/eva-pages.js') %>
   <%- js('js/eva-unit08.js') %>
+  <% if (page.layout === 'gallery') { %><%- js('js/eva-gallery.js') %><% } %>
 </body>
 </html>

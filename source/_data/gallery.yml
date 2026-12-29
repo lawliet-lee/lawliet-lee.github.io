@@ -1,0 +1,182 @@
+# EVA PHOTO WALL // 图片来源：Wikimedia Commons
+# 所有图片均为可公开使用的授权作品（CC / CC0），页面内已标注作者与许可协议。
+# 如后续替换图片，保留 credit / license / licenseUrl / source 字段即可自动在灯箱和致谢区展示。
+- id: mari-fanimecon-2023
+  title: "真希波 · FanimeCon 2023"
+  desc: "红色赛车女郎风战斗服与标志性眼镜，FanimeCon 2023 上的真希波 cosplay。"
+  cat: mari
+  catLabel: "MARI"
+  thumb: "/images/eva-gallery/thumbs/mari-fanimecon-2023.jpg"
+  full: "/images/eva-gallery/full/mari-fanimecon-2023.jpg"
+  w: 1200
+  h: 1800
+  credit: "LX-Designs"
+  license: "CC BY-SA 2.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Mari_Illustrious_Makinami_from_Neon_Genesis_Evangelion_at_FanimeCon_2023_(53055068217).jpg"
+  sourceTitle: "Cosplay of Mari Illustrious Makinami at FanimeCon 2023"
+
+- id: mari-saki-2022
+  title: "真希波 · Saki / 2022"
+  desc: "第 12 届台湾原创嘉年华，Saki 的真希波赛车女郎装正面站姿。"
+  cat: mari
+  catLabel: "MARI"
+  thumb: "/images/eva-gallery/thumbs/mari-saki-2022.jpg"
+  full: "/images/eva-gallery/full/mari-saki-2022.jpg"
+  w: 1012
+  h: 1800
+  credit: "Solomon203"
+  license: "CC BY-SA 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Saki_as_Mari_Illustrious_Makinami_standing,_front_view_20220109a.jpg"
+  sourceTitle: "Saki as Mari Illustrious Makinami standing, front view 20220109a"
+
+- id: mari-comiket-82
+  title: "真希波 · Comic Market 82"
+  desc: "Comic Market 82 场外的真希波 cosplayer，经典的白粉赛车服配色。"
+  cat: mari
+  catLabel: "MARI"
+  thumb: "/images/eva-gallery/thumbs/mari-comiket-82.jpg"
+  full: "/images/eva-gallery/full/mari-comiket-82.jpg"
+  w: 1000
+  h: 1500
+  credit: "Hikaru Kazushime"
+  license: "CC BY-SA 2.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Cosplayer_of_Mari_Illustrious_Makinami_at_Comic_Market_82_20120812.jpg"
+  sourceTitle: "Cosplayer of Mari Illustrious Makinami at Comic Market 82 20120812"
+
+- id: mari-beryl-salute
+  title: "真希波 · Beryl 举手礼"
+  desc: "Beryl（贝莉莓）在第 46 届台湾同人志贩售会上的真希波赛车女郎风站姿。"
+  cat: mari
+  catLabel: "MARI"
+  thumb: "/images/eva-gallery/thumbs/mari-beryl-salute.jpg"
+  full: "/images/eva-gallery/full/mari-beryl-salute.jpg"
+  w: 1280
+  h: 1600
+  credit: "kxz Chen"
+  license: "CC BY-SA 2.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Beryl_as_Mari_Illustrious_Makinami_saluting_(36443648315).jpg"
+  sourceTitle: "Beryl as Mari Illustrious Makinami saluting"
+
+- id: eva-cosplay-group
+  title: "EVA 全员 · FanimeCon 2023"
+  desc: "从真嗣、明日香、绫波丽到真希波、美里、碇源堂与 Pen Pen 的 EVA 全员 cosplay 合影。"
+  cat: world
+  catLabel: "EVA WORLD"
+  thumb: "/images/eva-gallery/thumbs/eva-cosplay-group.jpg"
+  full: "/images/eva-gallery/full/eva-cosplay-group.jpg"
+  w: 1280
+  h: 853
+  credit: "LX-Designs"
+  license: "CC BY-SA 2.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Shinji_Ikari,_Asuka_Langley_Soryu,_Rei_Ayanami,_Mari_Illustrious_Makinami,_Misato_Katsuragi,_Gendo_Ikari_and_Pen_Pen_from_Neon_Genesis_Evangelion_at_FanimeCon_(53056132983).jpg"
+  sourceTitle: "EVA group cosplay at FanimeCon 2023"
+
+- id: evangelion-world-entrance
+  title: "Evangelion World 入口"
+  desc: "富士急高原乐园的 Evangelion World 入口，紫与荧光绿的标志性配色。"
+  cat: world
+  catLabel: "EVA WORLD"
+  thumb: "/images/eva-gallery/thumbs/evangelion-world-entrance.jpg"
+  full: "/images/eva-gallery/full/evangelion-world-entrance.jpg"
+  w: 1280
+  h: 960
+  credit: "Dick Thomas Johnson"
+  license: "CC BY 2.0"
+  licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Evangelion_Fuji-Q_Highland_World.jpg"
+  sourceTitle: "Evangelion Fuji-Q Highland World"
+
+- id: nerv-hq-corridor
+  title: "NERV 总部走廊"
+  desc: "富士急高原乐园内复刻的 NERV 总部走廊：绿色墙面、红色警戒条与冷白灯光。"
+  cat: world
+  catLabel: "EVA WORLD"
+  thumb: "/images/eva-gallery/thumbs/nerv-hq-corridor.jpg"
+  full: "/images/eva-gallery/full/nerv-hq-corridor.jpg"
+  w: 1280
+  h: 1707
+  credit: "Jordi Sanchez"
+  license: "CC BY-SA 2.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Nerv_HQ_Fuji_Q_Land.jpg"
+  sourceTitle: "Nerv HQ Fuji Q Land"
+
+- id: tokyo-3-diorama
+  title: "第三新东京市立体模型"
+  desc: "再现第 3 新东京市与 NERV 总部的巨型立体模型，俯瞰都市升降结构与地下空洞。"
+  cat: world
+  catLabel: "EVA WORLD"
+  thumb: "/images/eva-gallery/thumbs/tokyo-3-diorama.jpg"
+  full: "/images/eva-gallery/full/tokyo-3-diorama.jpg"
+  w: 1280
+  h: 960
+  credit: "Amaterasu 1-1"
+  license: "CC BY-SA 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Tokyo-3_2.jpg"
+  sourceTitle: "Tokyo-3 2"
+
+- id: shin-hamamatsu-sign
+  title: "シン・ハママツ 站名牌"
+  desc: "远州铁道新滨松站的《新·福音战士剧场版》联动站名牌，EVA 风格的蓝色标识。"
+  cat: world
+  catLabel: "EVA WORLD"
+  thumb: "/images/eva-gallery/thumbs/shin-hamamatsu-sign.jpg"
+  full: "/images/eva-gallery/full/shin-hamamatsu-sign.jpg"
+  w: 1280
+  h: 853
+  credit: "Rsa"
+  license: "CC BY-SA 3.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Shin-Hamamatsu_Station_Evangelion_station_sign_20220101.jpg"
+  sourceTitle: "Shin-Hamamatsu Station Evangelion station sign"
+
+- id: lawson-tokyo-3
+  title: "第3新东京市罗森便利店"
+  desc: "以第 3 新东京市为主题的罗森便利店，紫色天桥与专属招牌。"
+  cat: world
+  catLabel: "EVA WORLD"
+  thumb: "/images/eva-gallery/thumbs/lawson-tokyo-3.jpg"
+  full: "/images/eva-gallery/full/lawson-tokyo-3.jpg"
+  w: 1280
+  h: 1707
+  credit: "cage.okada"
+  license: "CC BY 2.0"
+  licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E7%AC%AC3%E6%96%B0%E6%9D%B1%E4%BA%AC%E5%B8%82%E5%8D%97%E5%BA%97_(15797727773)_(2).jpg"
+  sourceTitle: "ローソン第3新東京市南店"
+
+- id: rebuild-ad-odori
+  title: "Rebuild of Evangelion 站内广告"
+  desc: "札幌市营地下铁大通站内的 Rebuild of Evangelion 蓝光与 DVD 广告，橙色视觉非常醒目。"
+  cat: exhibit
+  catLabel: "EXHIBIT"
+  thumb: "/images/eva-gallery/thumbs/rebuild-ad-odori.jpg"
+  full: "/images/eva-gallery/full/rebuild-ad-odori.jpg"
+  w: 1280
+  h: 960
+  credit: "Ninosan"
+  license: "CC0"
+  licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Rebuild_of_Evangelion_advertisement_at_Odori_station.jpg"
+  sourceTitle: "Rebuild of Evangelion advertisement at Odori station"
+
+- id: chukyo-tv-exhibition
+  title: "中京电视台 EVA 展览"
+  desc: "「エヴァンゲリオン中京圏プロジェクト」期间，被装饰成 EVA 风格的 粉色展厅与展示墙。"
+  cat: exhibit
+  catLabel: "EXHIBIT"
+  thumb: "/images/eva-gallery/thumbs/chukyo-tv-exhibition.jpg"
+  full: "/images/eva-gallery/full/chukyo-tv-exhibition.jpg"
+  w: 1280
+  h: 960
+  credit: "KKPCW"
+  license: "CC BY-SA 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Chukyo_TV_headquarters_decorated_like_Evangelion_-_1.jpg"
+  sourceTitle: "Chukyo TV headquarters decorated like Evangelion - 1"

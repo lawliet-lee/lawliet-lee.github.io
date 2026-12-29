@@ -1,0 +1,131 @@
+<%
+  var photos = (site.data && site.data.gallery) ? site.data.gallery : [];
+  var countCat = function (id) {
+    return photos.filter(function (p) { return p.cat === id; }).length;
+  };
+  var filters = [
+    { id: 'all', label: 'ALL', count: photos.length },
+    { id: 'mari', label: 'MARI', count: countCat('mari') },
+    { id: 'world', label: 'EVA WORLD', count: countCat('world') },
+    { id: 'exhibit', label: 'EXHIBIT', count: countCat('exhibit') }
+  ];
+%>
+<section class="gallery-shell">
+  <header class="post-hero gallery-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="<%- url_for('/') %>">HOME</a><span>/</span>
+      <span class="crumb-current">PHOTO WALL</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot pink"></span> EVA VISUAL ARCHIVE // PHOTO WALL
+      <span class="chip chip-pink">12 FRAMES</span>
+      <span class="chip chip-green">CC LICENSED</span>
+    </div>
+    <div class="gallery-hero-grid">
+      <div class="gallery-hero-copy">
+        <h1 class="post-title gallery-title" data-text="EVA 视觉档案">EVA 视觉档案</h1>
+        <p class="gallery-lead">从真希波的赛车女郎 cosplay，到 NERV 总部走廊、第三新东京市立体模型与 EVA 主题展览——一面由 12 张公开授权摄影组成的照片墙。</p>
+        <div class="gallery-hero-actions">
+          <a class="btn btn-pink" href="#photo-wall">浏览照片墙 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#credits">图片版权与致谢</a>
+        </div>
+        <div class="gallery-stats">
+          <div class="gallery-stat"><span>FRAMES</span><b><%= photos.length %></b></div>
+          <div class="gallery-stat"><span>MARI</span><b><%= countCat('mari') %></b></div>
+          <div class="gallery-stat"><span>LICENSE</span><b>CC / CC0</b></div>
+          <div class="gallery-stat"><span>SOURCE</span><b>COMMONS</b></div>
+        </div>
+      </div>
+      <div class="gallery-hero-mosaic" aria-hidden="true">
+        <% photos.slice(0, 4).forEach(function (p, i) { %>
+        <a class="gallery-mosaic-tile" href="#photo-wall" tabindex="-1">
+          <img src="<%- url_for(p.thumb) %>" alt="" loading="lazy" decoding="async">
+          <span><%= (i + 1 < 10 ? '0' : '') + (i + 1) %></span>
+        </a>
+        <% }); %>
+      </div>
+    </div>
+  </header>
+
+  <div class="gallery-toolbar reveal">
+    <div class="gallery-filters" role="group" aria-label="筛选照片类别">
+      <% filters.forEach(function (f, i) { %>
+      <button type="button" class="gallery-filter<%= i === 0 ? ' active' : '' %>" data-filter="<%= f.id %>">
+        <%= f.label %> <span class="filter-count"><%= f.count %></span>
+      </button>
+      <% }); %>
+    </div>
+    <div class="gallery-count" id="gallery-count">SHOWING <%= photos.length %> / <%= photos.length %></div>
+  </div>
+
+  <section class="photo-wall" id="photo-wall" aria-label="EVA 照片墙">
+    <% photos.forEach(function (p, i) { %>
+    <figure class="photo-card" data-cat="<%= p.cat %>" data-index="<%= i %>">
+      <button type="button" class="photo-trigger" aria-label="查看大图：<%= p.title %>"
+        data-full="<%- url_for(p.full) %>"
+        data-title="<%= p.title %>"
+        data-desc="<%= p.desc %>"
+        data-badge="<%= p.catLabel %>"
+        data-credit="<%= p.credit %>"
+        data-license="<%= p.license %>"
+        data-license-url="<%= p.licenseUrl %>"
+        data-source="<%= p.source %>">
+        <img class="photo-img" src="<%- url_for(p.thumb) %>" alt="<%= p.title %>" width="<%= p.w %>" height="<%= p.h %>" loading="lazy" decoding="async">
+        <span class="photo-index"><%= (i + 1 < 10 ? '0' : '') + (i + 1) %></span>
+        <span class="photo-badge"><%= p.catLabel %></span>
+        <span class="photo-overlay">
+          <span class="photo-title"><%= p.title %></span>
+          <span class="photo-credit"><%= p.credit %> // <%= p.license %></span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap"><%= p.desc %></figcaption>
+    </figure>
+    <% }); %>
+  </section>
+  <div class="gallery-empty" id="gallery-empty" hidden>NO FRAME FOUND // 没有匹配的照片</div>
+
+  <section class="gallery-credits reveal" id="credits">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> IMAGE CREDITS</h2>
+        <p class="section-sub">图片来源与授权 · 全部来自 Wikimedia Commons</p>
+      </div>
+    </div>
+    <div class="credit-grid">
+      <% photos.forEach(function (p, i) { %>
+      <a class="credit-item" href="<%= p.source %>" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no"><%= (i + 1 < 10 ? '0' : '') + (i + 1) %></span>
+        <span class="credit-title"><%= p.title %></span>
+        <span class="credit-meta"><%= p.credit %> · <span class="credit-license"><%= p.license %></span></span>
+      </a>
+      <% }); %>
+    </div>
+    <p class="gallery-disclaimer">// 图片来自 Wikimedia Commons，依据各自 CC / CC0 许可展示并署名；原作角色与作品版权归 Khara / 庵野秀明及相应权利方所有。本页为非商业同人观测站展示，如权利人要求可随时移除。</p>
+  </section>
+</section>
+
+<div class="lightbox" id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="图片查看器">
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭图片查看器">×</button>
+  <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="上一张">←</button>
+  <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="下一张">→</button>
+  <figure class="lightbox-figure">
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <figcaption class="lightbox-info">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lightbox-counter">01 / 12</span>
+        <span class="lightbox-badge" id="lightbox-badge">MARI</span>
+      </div>
+      <h3 class="lightbox-title" id="lightbox-title"></h3>
+      <p class="lightbox-desc" id="lightbox-desc"></p>
+      <div class="lightbox-meta">
+        <span class="lightbox-credit" id="lightbox-credit"></span>
+        <a class="lightbox-license" id="lightbox-license" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <a class="lightbox-source" id="lightbox-source" href="#" target="_blank" rel="noopener noreferrer">SOURCE ↗</a>
+      </div>
+    </figcaption>
+  </figure>
+</div>

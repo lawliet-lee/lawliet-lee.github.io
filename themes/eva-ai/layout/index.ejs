@@ -61,6 +61,7 @@
 </section>
 <% } %>
 
+<% if (!page.current || page.current === 1) { %>
 <section class="portal-section reveal">
   <div class="section-head">
     <div>
@@ -94,12 +95,33 @@
         <svg viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="10" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="12" y="28" width="40" height="10" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="12" y="44" width="40" height="10" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
       </div>
       <h3 class="portal-title">观测档案库</h3>
-      <p class="portal-desc">共 <%= site.posts.length %> 条观测记录，涵盖大模型、RAG、Agent 与工程实践。</p>
+      <p class="portal-desc">共 <%= site.posts.length %> 条观测记录，涵盖大模型、AI 工程、心理学与哲学。</p>
       <div class="portal-tags"><span>ARCHIVE</span><span>LOGS</span><span>AI</span></div>
       <span class="portal-enter">ENTER ARCHIVE <span aria-hidden="true">↗</span></span>
     </a>
   </div>
 </section>
+
+<% var homeGallery = (site.data && site.data.gallery) ? site.data.gallery : []; %>
+<% if (homeGallery.length) { %>
+<section class="home-gallery-teaser reveal">
+  <div class="home-gallery-thumbs">
+    <% homeGallery.slice(0, 4).forEach(function (p, i) { %>
+    <a class="home-gallery-thumb" href="<%- url_for('/gallery/') %>">
+      <img src="<%- url_for(p.thumb) %>" alt="<%= p.title %>" loading="lazy" decoding="async">
+      <span><%= (i + 1 < 10 ? '0' : '') + (i + 1) %></span>
+    </a>
+    <% }); %>
+  </div>
+  <div class="home-gallery-copy">
+    <div class="home-gallery-kicker"><span class="pulse-dot small pink"></span> VISUAL ARCHIVE // PHOTO WALL</div>
+    <h2 class="home-gallery-title">EVA 视觉档案</h2>
+    <p class="home-gallery-desc"><%= homeGallery.length %> 张公开授权摄影：真希波 cosplay、NERV 总部走廊、第三新东京市立体模型与 EVA 主题展览。进入照片墙可按类别筛选并用灯箱查看大图。</p>
+    <a class="btn btn-pink" href="<%- url_for('/gallery/') %>">进入照片墙 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<% } %>
+<% } %>
 
 <section class="log-section">
   <div class="section-head">
