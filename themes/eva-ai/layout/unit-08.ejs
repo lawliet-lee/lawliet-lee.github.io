@@ -1,0 +1,236 @@
+<section class="unit08-shell" id="unit08-shell">
+  <div class="overdrive-banner" id="overdrive-banner" role="status">
+    <span class="pulse-dot pink"></span> CODE 777 // OVERDRIVE SIMULATION ACTIVE
+    <span class="overdrive-note">同人模拟演出 · 非官方设定</span>
+  </div>
+
+  <header class="post-hero unit08-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="<%- url_for('/') %>">HOME</a><span>/</span>
+      <a href="<%- url_for('/nerv/') %>">NERV</a><span>/</span>
+      <span class="crumb-current">EVA-08 // MARI</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot pink"></span> EVA-08 // PILOT: MARI ILLUSTRIOUS MAKINAMI
+      <span class="chip chip-pink">FOUR EYES</span>
+    </div>
+    <div class="unit08-hero-grid">
+      <div class="unit08-copy">
+        <div class="unit08-number" aria-hidden="true">08</div>
+        <h1 class="post-title unit08-title" data-text="EVA-08 八号机">EVA-08 <span>八号机</span></h1>
+        <p class="unit08-sub">真希波·玛丽·伊兰崔亚斯 <em>Mari Illustrious Makinami</em></p>
+        <p class="unit08-lead">四只眼，粉红与绯红的装甲，还有一位把驾驶 EVA 当作冒险的少女。八号机不是最喧闹的机体，却总能在关键时刻，用最轻快的姿态切入战场。</p>
+        <div class="unit08-tags">
+          <span class="chip chip-pink">PINK ARMOR</span>
+          <span class="chip">FOUR EYES</span>
+          <span class="chip chip-green">HIGH MOBILITY</span>
+          <span class="chip chip-orange">PILOT: MARI</span>
+        </div>
+        <div class="unit08-actions">
+          <a class="btn btn-pink" href="#sync-lab">同步率模拟 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#pilot">驾驶员档案</a>
+          <a class="btn btn-ghost" href="<%- url_for('/nerv/') %>">NERV 中枢</a>
+        </div>
+      </div>
+      <div class="unit08-visual" id="unit08-visual" aria-label="EVA-08 风格化机体插画">
+        <div class="unit08-frame">
+          <span class="unit08-corner tl">UNIT 08</span>
+          <span class="unit08-corner tr">FOUR EYES</span>
+          <svg class="unit08-svg" viewBox="0 0 420 460" role="img" aria-label="EVA 八号机风格化机体">
+            <g class="u08-bg" aria-hidden="true">
+              <rect x="20" y="20" width="380" height="420" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+              <line x1="20" y1="110" x2="400" y2="110" stroke="currentColor" stroke-width=".6" opacity=".18"/>
+              <line x1="20" y1="230" x2="400" y2="230" stroke="currentColor" stroke-width=".6" opacity=".18"/>
+              <line x1="20" y1="350" x2="400" y2="350" stroke="currentColor" stroke-width=".6" opacity=".18"/>
+              <line x1="120" y1="20" x2="120" y2="440" stroke="currentColor" stroke-width=".6" opacity=".15"/>
+              <line x1="300" y1="20" x2="300" y2="440" stroke="currentColor" stroke-width=".6" opacity=".15"/>
+            </g>
+            <g class="u08-body">
+              <polygon class="u08-dark" points="40,455 56,150 84,140 98,310 82,455"/>
+              <polygon class="u08-dark" points="380,455 364,150 336,140 322,310 338,455"/>
+              <polygon class="u08-armor-2" points="28,455 48,330 120,298 140,360 130,455"/>
+              <polygon class="u08-armor" points="392,455 372,330 300,298 280,360 290,455"/>
+              <polygon class="u08-armor-2" points="120,455 138,330 182,300 238,300 282,330 300,455"/>
+              <polygon class="u08-armor" points="168,330 210,305 252,330 244,425 176,425"/>
+              <rect class="u08-dark" x="188" y="268" width="44" height="44"/>
+              <polygon class="u08-armor" points="210,118 252,142 268,190 258,245 226,270 194,270 162,245 152,190 168,142"/>
+              <polygon class="u08-light" points="198,120 222,120 232,165 210,182 188,165"/>
+              <polygon class="u08-armor-2" points="208,118 212,76 220,118"/>
+              <polygon class="u08-dark" points="178,198 242,198 254,242 226,268 194,268 166,242"/>
+              <polygon class="u08-light" points="184,202 236,202 244,230 226,248 194,248 176,230" opacity=".35"/>
+              <polygon class="u08-eye" points="172,188 198,197 193,208 167,199"/>
+              <polygon class="u08-eye" points="166,215 190,222 186,233 162,226"/>
+              <polygon class="u08-eye" points="248,188 222,197 227,208 253,199"/>
+              <polygon class="u08-eye" points="254,215 230,222 234,233 258,226"/>
+              <path class="u08-line" d="M168,150 184,176 M252,150 236,176 M120,322 114,420 M300,322 306,420 M50,340 46,430 M370,340 374,430"/>
+              <path class="u08-line" d="M210,305 210,420 M184,360 236,360"/>
+              <circle class="u08-core" cx="210" cy="388" r="13"/>
+              <text class="u08-mark" x="210" y="393" text-anchor="middle">08</text>
+            </g>
+          </svg>
+          <div class="unit08-scan" aria-hidden="true"></div>
+          <span class="unit08-corner bl">SYNC LINK</span>
+          <span class="unit08-corner br">MARI</span>
+        </div>
+        <div class="unit08-visual-foot">
+          <button type="button" class="overdrive-btn" id="overdrive-toggle" aria-pressed="false">OVERDRIVE // 模拟</button>
+          <span class="unit08-hint">移动鼠标 · 机体视角跟随</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="unit08-section reveal" id="pilot">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> PILOT PROFILE // 驾驶员档案</h2>
+        <p class="section-sub">真希波·玛丽·伊兰崔亚斯 · EVA-08 专属驾驶员</p>
+      </div>
+    </div>
+    <div class="pilot-grid">
+      <div class="pilot-card">
+        <div class="pilot-avatar" aria-hidden="true">
+          <svg viewBox="0 0 220 220" role="img" aria-label="真希波风格化头像">
+            <circle cx="110" cy="110" r="98" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6" opacity=".5"/>
+            <path class="mari-hair-back" d="M44 150 C30 92 58 38 110 34 C162 38 190 92 176 150 C166 178 148 194 110 194 C72 194 54 178 44 150Z"/>
+            <path class="mari-suit" d="M36 220 C42 178 72 166 110 166 C148 166 178 178 184 220Z"/>
+            <path class="mari-face" d="M70 104 C70 72 88 56 110 56 C132 56 150 72 150 104 C150 140 132 164 110 164 C88 164 70 140 70 104Z"/>
+            <path class="mari-hair" d="M66 108 C58 72 78 46 112 44 C144 44 162 68 154 108 C146 84 130 74 108 78 C88 80 74 90 66 108Z"/>
+            <path class="mari-hair" d="M58 82 C44 74 36 96 46 118 C52 106 62 100 72 100Z"/>
+            <path class="mari-hair" d="M162 82 C176 74 184 96 174 118 C168 106 158 100 148 100Z"/>
+            <g class="mari-glasses">
+              <rect x="76" y="102" width="28" height="17" rx="4"/>
+              <rect x="116" y="102" width="28" height="17" rx="4"/>
+              <path d="M104 110 H116 M70 107 L76 109 M150 107 L144 109"/>
+            </g>
+            <circle cx="90" cy="111" r="2.4" class="mari-eye"/>
+            <circle cx="130" cy="111" r="2.4" class="mari-eye"/>
+            <path class="mari-mouth" d="M100 138 Q110 146 120 138"/>
+            <path class="mari-suit-line" d="M80 186 L110 212 L140 186 M110 166 V212"/>
+          </svg>
+        </div>
+        <div class="pilot-name">真希波·玛丽·伊兰崔亚斯</div>
+        <div class="pilot-name-jp">真希波・マリ・イラストリアス</div>
+        <div class="pilot-meta">MARI ILLUSTRIOUS MAKINAMI<br>EVA PILOT // REBUILD SERIES</div>
+        <div class="pilot-badge"><span class="pulse-dot pink"></span> PILOT STATUS: ACTIVE</div>
+      </div>
+      <div class="pilot-info">
+        <p class="pilot-lead">戴着一副红框眼镜、总是带着笑意出现的 EVA 驾驶员。她身手敏捷、语气轻快，面对危机时却异常冷静，是《福音战士新剧场版》系列中极具存在感的角色。</p>
+        <div class="pilot-traits">
+          <div class="trait-card"><span>TRAIT 01</span><b>眼镜 &amp; 笑意</b><p>看似随性，实则对战场节奏有着敏锐直觉。</p></div>
+          <div class="trait-card"><span>TRAIT 02</span><b>高机动战斗</b><p>擅长快速切入与近身缠斗，配合八号机的四眼索敌。</p></div>
+          <div class="trait-card"><span>TRAIT 03</span><b>神秘背景</b><p>随身携带的秘密与过去，是系列中未完全揭开的谜团。</p></div>
+          <div class="trait-card"><span>TRAIT 04</span><b>八号机搭档</b><p>与 EVA-08 的同步默契，让她在战场上始终游刃有余。</p></div>
+        </div>
+        <div class="mari-quote-box" id="mari-quote-box">
+          <div class="quote-label">// MARI'S LINE · 印象台词</div>
+          <p id="mari-quote">「私、真希波・マリ・イラストリアス。よろしく！」<small>我是真希波·玛丽·伊兰崔亚斯，请多关照！</small></p>
+          <div class="quote-btns">
+            <button type="button" class="quote-btn active" data-line="「私、真希波・マリ・イラストリアス。よろしく！」" data-sub="我是真希波·玛丽·伊兰崔亚斯，请多关照！">01 初识</button>
+            <button type="button" class="quote-btn" data-line="「四つ目でも、可愛ければいいじゃない。」" data-sub="四只眼又怎样，可爱不就好了吗。">02 四眼</button>
+            <button type="button" class="quote-btn" data-line="「いいじゃない、面白そうだもの。」" data-sub="不错嘛，看起来会很有趣。">03 冒险</button>
+            <button type="button" class="quote-btn" data-line="「さあ、始めましょう。面白くなりそうだわ。」" data-sub="来吧，开始吧。接下来会很有意思的。">04 出击</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="unit08-section reveal" id="unit-file">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> UNIT FILE // 机体档案</h2>
+        <p class="section-sub">EVA-08 技术参数 · 同人观测整理</p>
+      </div>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card"><span>UNIT ID</span><b>EVA-08</b><small>八号机</small></div>
+      <div class="spec-card"><span>PILOT</span><b>真希波</b><small>Mari Illustrious Makinami</small></div>
+      <div class="spec-card"><span>ARMOR</span><b>粉红 / 绯红</b><small>Pink &amp; Crimson</small></div>
+      <div class="spec-card"><span>SENSOR</span><b>四眼</b><small>Quad Optical Array</small></div>
+      <div class="spec-card"><span>ROLE</span><b>高机动</b><small>High Mobility Frame</small></div>
+      <div class="spec-card"><span>CORE</span><b>A10 神经连接</b><small>Neural Synchronization</small></div>
+      <div class="spec-card"><span>AFFILIATION</span><b>NERV</b><small>Rebuild of Evangelion</small></div>
+      <div class="spec-card"><span>STATUS</span><b class="text-pink">DEPLOYABLE</b><small>Standby / Ready</small></div>
+    </div>
+    <div class="ability-panel">
+      <h3 class="ability-title">// 机体能力评估 <span>FAN ESTIMATION</span></h3>
+      <div class="ability-list">
+        <div class="ability-row"><span>同步适应性</span><div class="ability-bar"><i style="width:92%"></i></div><b>92</b></div>
+        <div class="ability-row"><span>高机动性</span><div class="ability-bar"><i style="width:95%"></i></div><b>95</b></div>
+        <div class="ability-row"><span>近战格斗</span><div class="ability-bar"><i style="width:88%"></i></div><b>88</b></div>
+        <div class="ability-row"><span>四眼索敌</span><div class="ability-bar"><i style="width:96%"></i></div><b>96</b></div>
+        <div class="ability-row"><span>暴走风险</span><div class="ability-bar"><i style="width:74%"></i></div><b>74</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="unit08-section reveal" id="sync-lab">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> SYNC RATIO SIMULATOR</h2>
+        <p class="section-sub">同步率模拟器 · 拖动滑块，建立与八号机的神经连接</p>
+      </div>
+    </div>
+    <div class="sync-lab" id="sync-lab-box" data-tier="stable">
+      <div class="sync-gauge-wrap">
+        <div class="sync-gauge" id="sync-gauge" style="--sync:68">
+          <div class="sync-gauge-inner">
+            <span class="sync-k">SYNC RATIO</span>
+            <b id="sync-readout">68%</b>
+            <span class="sync-state" id="sync-state">STABLE</span>
+          </div>
+        </div>
+        <div class="sync-gauge-foot">EVA-08 // NEURAL HANDSHAKE</div>
+      </div>
+      <div class="sync-controls">
+        <label class="sync-label" for="sync-range">SYNC LEVEL // 神经同步强度</label>
+        <input class="sync-range" id="sync-range" type="range" min="0" max="100" value="68" step="1">
+        <div class="sync-marks" aria-hidden="true"><span>0</span><span>30</span><span>60</span><span>80</span><span>100</span></div>
+        <div class="sync-wave" id="sync-wave" aria-hidden="true"></div>
+        <div class="sync-status-grid">
+          <div><span>CONNECTION</span><b id="sync-conn">NEURAL LINK OK</b></div>
+          <div><span>FEEDBACK</span><b id="sync-feedback">LOW NOISE</b></div>
+          <div><span>PROTOCOL</span><b id="sync-protocol">NORMAL</b></div>
+          <div><span>QUOTE</span><b id="sync-quote" class="sync-quote">不错嘛，这个同步率刚刚好。</b></div>
+        </div>
+        <div class="sync-actions">
+          <button type="button" class="btn btn-pink" id="sync-auto">AUTO SYNC</button>
+          <button type="button" class="btn btn-ghost" id="sync-reset">RESET 68%</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="unit08-section reveal" id="timeline">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> APPEARANCE LOG // 登场年表</h2>
+        <p class="section-sub">真希波与八号机的观测时间线 · Rebuild of Evangelion</p>
+      </div>
+    </div>
+    <div class="unit-timeline">
+      <article class="tl-card"><span class="tl-year">2.0</span><h3>破 // 初次登场</h3><p>真希波驾驶临时五号机迎战使徒，以轻快而大胆的方式加入战场，并与真嗣相遇。</p><span class="tl-tag">MARI DEBUT</span></article>
+      <article class="tl-card featured"><span class="tl-year">Q</span><h3>Q // 八号机出击</h3><p>驾驶 EVA-08 执行战斗任务，粉色机体与四眼在战场上留下鲜明印象。</p><span class="tl-tag">EVA-08 ACTIVE</span></article>
+      <article class="tl-card"><span class="tl-year">3.0+1.0</span><h3>终 // 最终决战</h3><p>与同伴们并肩迎向最终决战，为这段漫长的 EVA 故事写下属于真希波的注脚。</p><span class="tl-tag">FINAL OPERATION</span></article>
+    </div>
+  </section>
+
+  <section class="unit08-section reveal">
+    <div class="unit08-links">
+      <a class="portal-card portal-nerv" href="<%- url_for('/nerv/') %>">
+        <span class="portal-corner">NODE-01</span>
+        <h3 class="portal-title">NERV 指令中枢</h3>
+        <p class="portal-desc">前往三贤人决议模拟器，查看警报等级、A.T. Field 与地下都市剖面。</p>
+        <span class="portal-enter">RETURN TO NERV <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="portal-card portal-archive" href="<%- url_for('/archives/') %>">
+        <span class="portal-corner">NODE-A</span>
+        <h3 class="portal-title">观测档案库</h3>
+        <p class="portal-desc">返回日志终端，继续阅读 AI 与大模型相关的观测记录。</p>
+        <span class="portal-enter">OPEN ARCHIVE <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+    <p class="unit08-disclaimer">// 本页为 EVA 同人致敬观测页，机体与角色描述为印象整理，非官方资料；OVERDRIVE 与同步率模拟均为互动演出。</p>
+  </section>
+</section>

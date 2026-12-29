@@ -40,4 +40,6 @@
   <link rel="icon" type="image/svg+xml" href="<%- url_for('/favicon.svg') %>">
   <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- url_for('/atom.xml') %>">
   <%- css('css/eva-ai.css') %>
+  <%- css('css/eva-pages.css') %>
+  <% if (page.layout === 'unit-08') { %><%- css('css/eva-unit08.css') %><% } %>
 </head>

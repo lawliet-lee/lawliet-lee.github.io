@@ -3,7 +3,12 @@
 <head>
   <%- partial('_partial/head') %>
 </head>
-<body class="<%= is_home() ? 'page-home' : (is_post() ? 'page-post' : 'page-default') %>">
+<%
+  var bodyClass = is_home() ? 'page-home' : (is_post() ? 'page-post' : 'page-default');
+  if (page.layout === 'nerv') bodyClass += ' page-nerv';
+  if (page.layout === 'unit-08') bodyClass += ' page-unit08';
+%>
+<body class="<%= bodyClass %>">
   <div class="atmosphere" aria-hidden="true">
     <canvas id="neural-canvas"></canvas>
     <div class="scanlines"></div>
@@ -29,5 +34,7 @@
     }) %>;
   </script>
   <%- js('js/eva-ai.js') %>
+  <%- js('js/eva-pages.js') %>
+  <%- js('js/eva-unit08.js') %>
 </body>
 </html>

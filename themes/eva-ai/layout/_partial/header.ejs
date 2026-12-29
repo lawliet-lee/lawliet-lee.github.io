@@ -5,6 +5,8 @@
     archives: curPath.indexOf('archives') === 0,
     categories: curPath.indexOf('categories') === 0,
     tags: curPath.indexOf('tags') === 0,
+    nerv: curPath.indexOf('nerv') === 0,
+    unit08: curPath.indexOf('unit-08') === 0,
     about: curPath.indexOf('about') === 0
   };
 %>
@@ -31,6 +33,8 @@
       <a class="nav-link<%= active.archives ? ' active' : '' %>" href="<%- url_for('/archives/') %>">归档</a>
       <a class="nav-link<%= active.categories ? ' active' : '' %>" href="<%- url_for('/categories/') %>">分类</a>
       <a class="nav-link<%= active.tags ? ' active' : '' %>" href="<%- url_for('/tags/') %>">标签</a>
+      <a class="nav-link nav-link-nerv<%= active.nerv ? ' active' : '' %>" href="<%- url_for('/nerv/') %>">NERV</a>
+      <a class="nav-link nav-link-eva08<%= active.unit08 ? ' active' : '' %>" href="<%- url_for('/unit-08/') %>">EVA-08</a>
       <a class="nav-link<%= active.about ? ' active' : '' %>" href="<%- url_for('/about/') %>">关于</a>
     </nav>
     <div class="header-hud" aria-hidden="true">
