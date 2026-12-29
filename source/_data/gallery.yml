@@ -1,182 +1,213 @@
-# EVA PHOTO WALL // 图片来源：Wikimedia Commons
-# 所有图片均为可公开使用的授权作品（CC / CC0），页面内已标注作者与许可协议。
-# 如后续替换图片，保留 credit / license / licenseUrl / source 字段即可自动在灯箱和致谢区展示。
-- id: mari-fanimecon-2023
-  title: "真希波 · FanimeCon 2023"
-  desc: "红色赛车女郎风战斗服与标志性眼镜，FanimeCon 2023 上的真希波 cosplay。"
-  cat: mari
-  catLabel: "MARI"
-  thumb: "/images/eva-gallery/thumbs/mari-fanimecon-2023.jpg"
-  full: "/images/eva-gallery/full/mari-fanimecon-2023.jpg"
-  w: 1200
-  h: 1800
-  credit: "LX-Designs"
-  license: "CC BY-SA 2.0"
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Mari_Illustrious_Makinami_from_Neon_Genesis_Evangelion_at_FanimeCon_2023_(53055068217).jpg"
-  sourceTitle: "Cosplay of Mari Illustrious Makinami at FanimeCon 2023"
+# EVA VISUAL ARCHIVE // 网络收集的 EVA 动漫风同人插画
+# 图片版权归原作者所有，页面内已标注作者与来源链接，仅作非商业同人展示。
+# 如原作者或权利人要求，可随时移除对应条目。
+# 字段：id / title / desc / cat / catLabel / thumb / full / w / h / credit / license / licenseUrl / source / sourceTitle
+- id: pilot-trio
+  title: "驾驶员三人组"
+  desc: "明日香、绫波丽与真希波身着白、蓝、粉三色驾驶服，在晴空下并肩而坐。"
+  cat: pilot
+  catLabel: "PILOT"
+  thumb: "/images/eva-gallery/thumbs/pilot-trio.jpg"
+  full: "/images/eva-gallery/full/pilot-trio.jpg"
+  w: 640
+  h: 360
+  credit: "Niks24"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://wallhaven.cc/w/j3w3x5"
+  sourceTitle: "Wallhaven · Pilot Trio"
 
-- id: mari-saki-2022
-  title: "真希波 · Saki / 2022"
-  desc: "第 12 届台湾原创嘉年华，Saki 的真希波赛车女郎装正面站姿。"
-  cat: mari
-  catLabel: "MARI"
-  thumb: "/images/eva-gallery/thumbs/mari-saki-2022.jpg"
-  full: "/images/eva-gallery/full/mari-saki-2022.jpg"
-  w: 1012
-  h: 1800
-  credit: "Solomon203"
-  license: "CC BY-SA 4.0"
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Saki_as_Mari_Illustrious_Makinami_standing,_front_view_20220109a.jpg"
-  sourceTitle: "Saki as Mari Illustrious Makinami standing, front view 20220109a"
+- id: unit01-halo
+  title: "初号机 · 光轮"
+  desc: "初号机立于废墟与紫红色天幕之下，头顶展开巨大的光轮。"
+  cat: mecha
+  catLabel: "MECHA"
+  thumb: "/images/eva-gallery/thumbs/unit01-halo.jpg"
+  full: "/images/eva-gallery/full/unit01-halo.jpg"
+  w: 640
+  h: 360
+  credit: "Kurogareki"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://www.pixiv.net/artworks/86446900"
+  sourceTitle: "Pixiv · 初号機 Evangelion Unit-01"
 
-- id: mari-comiket-82
-  title: "真希波 · Comic Market 82"
-  desc: "Comic Market 82 场外的真希波 cosplayer，经典的白粉赛车服配色。"
-  cat: mari
-  catLabel: "MARI"
-  thumb: "/images/eva-gallery/thumbs/mari-comiket-82.jpg"
-  full: "/images/eva-gallery/full/mari-comiket-82.jpg"
-  w: 1000
-  h: 1500
-  credit: "Hikaru Kazushime"
-  license: "CC BY-SA 2.0"
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Cosplayer_of_Mari_Illustrious_Makinami_at_Comic_Market_82_20120812.jpg"
-  sourceTitle: "Cosplayer of Mari Illustrious Makinami at Comic Market 82 20120812"
+- id: mari-portrait
+  title: "真希波 · 粉色驾驶服"
+  desc: "粉色 05 驾驶服与红框眼镜，真希波的侧身回望特写。"
+  cat: pilot
+  catLabel: "PILOT"
+  thumb: "/images/eva-gallery/thumbs/mari-portrait.jpg"
+  full: "/images/eva-gallery/full/mari-portrait.jpg"
+  w: 563
+  h: 800
+  credit: "Drid"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://www.pixiv.net/artworks/87344786"
+  sourceTitle: "Pixiv · Mari"
 
-- id: mari-beryl-salute
-  title: "真希波 · Beryl 举手礼"
-  desc: "Beryl（贝莉莓）在第 46 届台湾同人志贩售会上的真希波赛车女郎风站姿。"
-  cat: mari
-  catLabel: "MARI"
-  thumb: "/images/eva-gallery/thumbs/mari-beryl-salute.jpg"
-  full: "/images/eva-gallery/full/mari-beryl-salute.jpg"
-  w: 1280
-  h: 1600
-  credit: "kxz Chen"
-  license: "CC BY-SA 2.0"
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Beryl_as_Mari_Illustrious_Makinami_saluting_(36443648315).jpg"
-  sourceTitle: "Beryl as Mari Illustrious Makinami saluting"
+- id: unit08-crimson
+  title: "八号机 · 赤色特写"
+  desc: "桃红色背景下的八号机正面特写，尖锐的头盔与单眼传感器充满压迫感。"
+  cat: mecha
+  catLabel: "MECHA"
+  thumb: "/images/eva-gallery/thumbs/unit08-crimson.jpg"
+  full: "/images/eva-gallery/full/unit08-crimson.jpg"
+  w: 564
+  h: 800
+  credit: "Matteo De Longis"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://www.facebook.com/matteodelongispage"
+  sourceTitle: "Matteo De Longis · Facebook"
 
-- id: eva-cosplay-group
-  title: "EVA 全员 · FanimeCon 2023"
-  desc: "从真嗣、明日香、绫波丽到真希波、美里、碇源堂与 Pen Pen 的 EVA 全员 cosplay 合影。"
-  cat: world
-  catLabel: "EVA WORLD"
-  thumb: "/images/eva-gallery/thumbs/eva-cosplay-group.jpg"
-  full: "/images/eva-gallery/full/eva-cosplay-group.jpg"
-  w: 1280
-  h: 853
-  credit: "LX-Designs"
-  license: "CC BY-SA 2.0"
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Shinji_Ikari,_Asuka_Langley_Soryu,_Rei_Ayanami,_Mari_Illustrious_Makinami,_Misato_Katsuragi,_Gendo_Ikari_and_Pen_Pen_from_Neon_Genesis_Evangelion_at_FanimeCon_(53056132983).jpg"
-  sourceTitle: "EVA group cosplay at FanimeCon 2023"
+- id: asuka-casual
+  title: "日常 · 明日香"
+  desc: "白色 T 恤与黑色短裤的明日香，双马尾与红色发饰，背景是柔和的日常街景。"
+  cat: pilot
+  catLabel: "PILOT"
+  thumb: "/images/eva-gallery/thumbs/asuka-casual.jpg"
+  full: "/images/eva-gallery/full/asuka-casual.jpg"
+  w: 538
+  h: 800
+  credit: "fztt"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://www.pixiv.net/artworks/90585300"
+  sourceTitle: "Pixiv · asuka"
 
-- id: evangelion-world-entrance
-  title: "Evangelion World 入口"
-  desc: "富士急高原乐园的 Evangelion World 入口，紫与荧光绿的标志性配色。"
-  cat: world
-  catLabel: "EVA WORLD"
-  thumb: "/images/eva-gallery/thumbs/evangelion-world-entrance.jpg"
-  full: "/images/eva-gallery/full/evangelion-world-entrance.jpg"
-  w: 1280
-  h: 960
-  credit: "Dick Thomas Johnson"
-  license: "CC BY 2.0"
-  licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Evangelion_Fuji-Q_Highland_World.jpg"
-  sourceTitle: "Evangelion Fuji-Q Highland World"
+- id: mari-closeup
+  title: "真希波 · 回眸"
+  desc: "白色背景下的红发眼眸特写，红框眼镜与浅粉驾驶服鲜明亮眼。"
+  cat: pilot
+  catLabel: "PILOT"
+  thumb: "/images/eva-gallery/thumbs/mari-closeup.jpg"
+  full: "/images/eva-gallery/full/mari-closeup.jpg"
+  w: 640
+  h: 640
+  credit: "Yoon"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://wallhaven.cc/w/e7yy3w"
+  sourceTitle: "Wallhaven · Mari"
 
-- id: nerv-hq-corridor
-  title: "NERV 总部走廊"
-  desc: "富士急高原乐园内复刻的 NERV 总部走廊：绿色墙面、红色警戒条与冷白灯光。"
-  cat: world
-  catLabel: "EVA WORLD"
-  thumb: "/images/eva-gallery/thumbs/nerv-hq-corridor.jpg"
-  full: "/images/eva-gallery/full/nerv-hq-corridor.jpg"
-  w: 1280
-  h: 1707
-  credit: "Jordi Sanchez"
-  license: "CC BY-SA 2.0"
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Nerv_HQ_Fuji_Q_Land.jpg"
-  sourceTitle: "Nerv HQ Fuji Q Land"
+- id: red-world
+  title: "红色世界 · 明日香"
+  desc: "明日香独自站在红色星球与巨大方舟之间，粉色驾驶服在深蓝宇宙中格外醒目。"
+  cat: pilot
+  catLabel: "PILOT"
+  thumb: "/images/eva-gallery/thumbs/red-world.jpg"
+  full: "/images/eva-gallery/full/red-world.jpg"
+  w: 640
+  h: 359
+  credit: "芒朔"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://www.pixiv.net/artworks/35959215"
+  sourceTitle: "Pixiv · the red world"
 
-- id: tokyo-3-diorama
-  title: "第三新东京市立体模型"
-  desc: "再现第 3 新东京市与 NERV 总部的巨型立体模型，俯瞰都市升降结构与地下空洞。"
-  cat: world
-  catLabel: "EVA WORLD"
-  thumb: "/images/eva-gallery/thumbs/tokyo-3-diorama.jpg"
-  full: "/images/eva-gallery/full/tokyo-3-diorama.jpg"
-  w: 1280
-  h: 960
-  credit: "Amaterasu 1-1"
-  license: "CC BY-SA 4.0"
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Tokyo-3_2.jpg"
-  sourceTitle: "Tokyo-3 2"
+- id: after-school
+  title: "放学后 · 五人组"
+  desc: "真嗣、薰、真希波、明日香与绫波丽五人躺在放学后的地面上，柔和的粉白色调。"
+  cat: pilot
+  catLabel: "PILOT"
+  thumb: "/images/eva-gallery/thumbs/after-school.jpg"
+  full: "/images/eva-gallery/full/after-school.jpg"
+  w: 640
+  h: 414
+  credit: "ASK"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://wallhaven.cc/w/j3l8vp"
+  sourceTitle: "Wallhaven · After School"
 
-- id: shin-hamamatsu-sign
-  title: "シン・ハママツ 站名牌"
-  desc: "远州铁道新滨松站的《新·福音战士剧场版》联动站名牌，EVA 风格的蓝色标识。"
-  cat: world
-  catLabel: "EVA WORLD"
-  thumb: "/images/eva-gallery/thumbs/shin-hamamatsu-sign.jpg"
-  full: "/images/eva-gallery/full/shin-hamamatsu-sign.jpg"
-  w: 1280
-  h: 853
-  credit: "Rsa"
-  license: "CC BY-SA 3.0"
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Shin-Hamamatsu_Station_Evangelion_station_sign_20220101.jpg"
-  sourceTitle: "Shin-Hamamatsu Station Evangelion station sign"
+- id: asuka-rooftop
+  title: "屋顶远眺 · 明日香"
+  desc: "明日香站在第三新东京市上空的天台边缘，红色外套与蓝色城市天际线形成强烈对比。"
+  cat: scene
+  catLabel: "SCENE"
+  thumb: "/images/eva-gallery/thumbs/asuka-rooftop.jpg"
+  full: "/images/eva-gallery/full/asuka-rooftop.jpg"
+  w: 640
+  h: 291
+  credit: "yayan"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://www.pixiv.net/artworks/78567899"
+  sourceTitle: "Pixiv · asuka"
 
-- id: lawson-tokyo-3
-  title: "第3新东京市罗森便利店"
-  desc: "以第 3 新东京市为主题的罗森便利店，紫色天桥与专属招牌。"
-  cat: world
-  catLabel: "EVA WORLD"
-  thumb: "/images/eva-gallery/thumbs/lawson-tokyo-3.jpg"
-  full: "/images/eva-gallery/full/lawson-tokyo-3.jpg"
-  w: 1280
-  h: 1707
-  credit: "cage.okada"
-  license: "CC BY 2.0"
-  licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
-  source: "https://commons.wikimedia.org/wiki/File:%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E7%AC%AC3%E6%96%B0%E6%9D%B1%E4%BA%AC%E5%B8%82%E5%8D%97%E5%BA%97_(15797727773)_(2).jpg"
-  sourceTitle: "ローソン第3新東京市南店"
+- id: unit01-lightning
+  title: "初号机 · 紫电"
+  desc: "紫电与蓝光包围中的初号机，宽银幕构图的机甲特写。"
+  cat: mecha
+  catLabel: "MECHA"
+  thumb: "/images/eva-gallery/thumbs/unit01-lightning.jpg"
+  full: "/images/eva-gallery/full/unit01-lightning.jpg"
+  w: 640
+  h: 268
+  credit: "Maciej Kuciara"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://wallhaven.cc/w/1klxl3"
+  sourceTitle: "Wallhaven · EVA Unit 01"
 
-- id: rebuild-ad-odori
-  title: "Rebuild of Evangelion 站内广告"
-  desc: "札幌市营地下铁大通站内的 Rebuild of Evangelion 蓝光与 DVD 广告，橙色视觉非常醒目。"
-  cat: exhibit
-  catLabel: "EXHIBIT"
-  thumb: "/images/eva-gallery/thumbs/rebuild-ad-odori.jpg"
-  full: "/images/eva-gallery/full/rebuild-ad-odori.jpg"
-  w: 1280
-  h: 960
-  credit: "Ninosan"
-  license: "CC0"
-  licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Rebuild_of_Evangelion_advertisement_at_Odori_station.jpg"
-  sourceTitle: "Rebuild of Evangelion advertisement at Odori station"
+- id: unit01-crimson
+  title: "初号机 · 赤色残影"
+  desc: "赤红与暗色交织的初号机头部特写，笔触粗粝、氛围炽烈。"
+  cat: mecha
+  catLabel: "MECHA"
+  thumb: "/images/eva-gallery/thumbs/unit01-crimson.jpg"
+  full: "/images/eva-gallery/full/unit01-crimson.jpg"
+  w: 640
+  h: 360
+  credit: "Maciej Kuciara"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://www.deviantart.com/maciejkuciara/art/EVA-01-532764476"
+  sourceTitle: "DeviantArt · EVA-01"
 
-- id: chukyo-tv-exhibition
-  title: "中京电视台 EVA 展览"
-  desc: "「エヴァンゲリオン中京圏プロジェクト」期间，被装饰成 EVA 风格的 粉色展厅与展示墙。"
-  cat: exhibit
-  catLabel: "EXHIBIT"
-  thumb: "/images/eva-gallery/thumbs/chukyo-tv-exhibition.jpg"
-  full: "/images/eva-gallery/full/chukyo-tv-exhibition.jpg"
-  w: 1280
-  h: 960
-  credit: "KKPCW"
-  license: "CC BY-SA 4.0"
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
-  source: "https://commons.wikimedia.org/wiki/File:Chukyo_TV_headquarters_decorated_like_Evangelion_-_1.jpg"
-  sourceTitle: "Chukyo TV headquarters decorated like Evangelion - 1"
+- id: rei-red-sea
+  title: "红色海边 · 绫波丽"
+  desc: "绫波丽在红色海边的画架前作画，蓝色短发与红海、积云形成强烈对比。"
+  cat: scene
+  catLabel: "SCENE"
+  thumb: "/images/eva-gallery/thumbs/rei-red-sea.jpg"
+  full: "/images/eva-gallery/full/rei-red-sea.jpg"
+  w: 640
+  h: 354
+  credit: "@zxzx121222"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://twitter.com/zxzx121222/status/1140441338745200643"
+  sourceTitle: "X · zxzx121222"
+
+- id: rei-window
+  title: "窗边 · 绫波丽"
+  desc: "单色调的城市窗景前，绫波丽的背影静静凝视着远方的高楼。"
+  cat: scene
+  catLabel: "SCENE"
+  thumb: "/images/eva-gallery/thumbs/rei-window.jpg"
+  full: "/images/eva-gallery/full/rei-window.jpg"
+  w: 640
+  h: 329
+  credit: "Homutan"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://www.pixiv.net/artworks/88328016"
+  sourceTitle: "Pixiv · Homutan"
+
+- id: cafe-scene
+  title: "咖啡店日常"
+  desc: "明日香、绫波丽、真希波与 Pen Pen 聚在暖色咖啡店里，轻松的手绘日常场景。"
+  cat: scene
+  catLabel: "SCENE"
+  thumb: "/images/eva-gallery/thumbs/cafe-scene.jpg"
+  full: "/images/eva-gallery/full/cafe-scene.jpg"
+  w: 640
+  h: 400
+  credit: "CrisEVA01"
+  license: "版权归原作者"
+  licenseUrl: ""
+  source: "https://wallhaven.cc/w/w8lzdr"
+  sourceTitle: "Wallhaven · Cafe"
