@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>NERV 指令中枢 | EVANGELION</title>
+  <meta name="description" content="NERV 指令中枢 · MAGI 三贤人决议模拟、警报等级、组织架构与第三新东京市地下都市观测页。">
+  <meta name="keywords" content="EVA, AI, 大模型, LLM, Agent, RAG, Transformer, 深度学习">
+  <meta name="author" content="Lawliet Lee">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NERV 指令中枢 | EVANGELION">
+  <meta property="og:description" content="NERV 指令中枢 · MAGI 三贤人决议模拟、警报等级、组织架构与第三新东京市地下都市观测页。">
+  <meta property="og:site_name" content="EVANGELION">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="EVANGELION" href="/atom.xml">
+  
+<link rel="stylesheet" href="/css/eva-ai.css">
+
+  
+<link rel="stylesheet" href="/css/eva-pages.css">
+
+  
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+</head>
+
+<body class="page-default page-nerv">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  
+  
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="EVANGELION 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">EVANGELION</span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/archives/">归档</a>
+      <a class="nav-link" href="/categories/">分类</a>
+      <a class="nav-link" href="/tags/">标签</a>
+      <a class="nav-link nav-link-nerv active" href="/nerv/">NERV</a>
+      <a class="nav-link nav-link-eva08" href="/unit-08/">EVA-08</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>
+  <div class="site-shell">
+    <main class="site-main"><section class="nerv-shell">
+  <header class="post-hero nerv-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">HOME</a><span>/</span>
+      <span class="crumb-current">NERV COMMAND</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot"></span> SPECIAL DUTY ORGANIZATION // NERV-01
+      <span class="chip chip-orange">SECURITY A-17</span>
+    </div>
+    <div class="nerv-hero-grid">
+      <div class="nerv-hero-copy">
+        <h1 class="post-title nerv-title" data-text="NERV 指令中枢">NERV 指令中枢</h1>
+        <p class="nerv-lead">第三新东京市地下，NERV 总部在沉默中运转。这里是 MAGI 三贤人、A.T. Field 与地下都市的观测终端——谨慎操作，所有决议都会被记录。</p>
+        <div class="nerv-hero-actions">
+          <a class="btn btn-primary" href="#magi-console">启动 MAGI 决议 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#geofront">查看地下都市</a>
+          <a class="btn btn-ghost btn-pink-ghost" href="/unit-08/">EVA-08 档案 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="nerv-stats">
+          <div class="nerv-stat"><span>OBSERVATION LOGS</span><b>13</b></div>
+          <div class="nerv-stat"><span>TAG NODES</span><b>24</b></div>
+          <div class="nerv-stat"><span>MAGI CORES</span><b>3</b></div>
+          <div class="nerv-stat"><span>SYNC STATUS</span><b class="text-green">STABLE</b></div>
+        </div>
+      </div>
+      <div class="nerv-emblem-wrap" aria-hidden="true">
+        <div class="nerv-emblem">
+          <svg class="nerv-logo" viewBox="0 0 260 190">
+            <path d="M34 158C34 72 88 30 176 24 128 48 100 80 90 122 70 132 54 144 46 166Z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M46 166C62 118 112 82 206 70" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M84 130C98 108 126 94 160 88" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".65"/>
+            <text x="128" y="164" text-anchor="middle" class="nerv-logo-text">NERV</text>
+          </svg>
+          <span class="nerv-emblem-ring ring-a"></span>
+          <span class="nerv-emblem-ring ring-b"></span>
+        </div>
+        <div class="nerv-emblem-caption">GOD'S IN HIS HEAVEN. ALL'S RIGHT WITH THE WORLD.</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nerv-ticker reveal" aria-label="NERV 状态播报">
+    <span class="ticker-label">NERV ALERT</span>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        
+        <span>PATTERN: BLUE // ALL SYSTEMS NOMINAL</span><span>///</span><span>MAGI-01 MELCHIOR // LINK STABLE</span><span>///</span><span>MAGI-02 BALTHASAR // LINK STABLE</span><span>///</span><span>MAGI-03 CASPER // LINK STABLE</span><span>///</span><span>GEOFRONT DEPTH: -1200M // LOCKDOWN READY</span><span>///</span><span>EVA-08 // PILOT: MARI // STANDBY</span><span>///</span><span>PATTERN: BLUE // ALL SYSTEMS NOMINAL</span><span>///</span><span>MAGI-01 MELCHIOR // LINK STABLE</span><span>///</span><span>MAGI-02 BALTHASAR // LINK STABLE</span><span>///</span><span>MAGI-03 CASPER // LINK STABLE</span><span>///</span><span>GEOFRONT DEPTH: -1200M // LOCKDOWN READY</span><span>///</span><span>EVA-08 // PILOT: MARI // STANDBY</span><span>///</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="nerv-section reveal" id="alert-status">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> PATTERN &amp; A.T. FIELD</h2>
+        <p class="section-sub">警报等级与绝对恐怖领域 · 点击按钮进行模拟</p>
+      </div>
+    </div>
+    <div class="nerv-grid-2">
+      <div class="nerv-panel pattern-panel" id="pattern-panel" data-pattern="blue">
+        <div class="panel-head">
+          <span>ALERT LEVEL // 警报等级</span>
+          <span class="pattern-code" id="pattern-code">PATTERN: BLUE</span>
+        </div>
+        <div class="pattern-choices" role="group" aria-label="警报等级">
+          <button type="button" class="pattern-btn active" data-pattern="blue">BLUE<small>平常</small></button>
+          <button type="button" class="pattern-btn" data-pattern="orange">ORANGE<small>警戒</small></button>
+          <button type="button" class="pattern-btn" data-pattern="red">RED<small>非常事态</small></button>
+        </div>
+        <p class="pattern-desc" id="pattern-desc">一切正常。第三新东京市维持常规警戒，MAGI 系统持续监测神经信号与 Pattern 波动。</p>
+        <div class="pattern-readout">
+          <span>STATUS // <b id="pattern-status">ALL SYSTEMS NOMINAL</b></span>
+          <span>ACTION // <b id="pattern-action">ROUTINE MONITORING</b></span>
+        </div>
+      </div>
+      <div class="nerv-panel at-panel" id="at-panel">
+        <div class="panel-head">
+          <span>A.T. FIELD GENERATOR</span>
+          <span class="text-green" id="at-state-label">STANDBY</span>
+        </div>
+        <div class="at-stage" id="at-stage" title="点击展开 / 收起 A.T. Field">
+          <div class="at-hex-grid" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="at-core" aria-hidden="true">AT<br>FIELD</div>
+        </div>
+        <button class="btn btn-ghost at-toggle" id="at-toggle" type="button" aria-pressed="false">展开 A.T. FIELD</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="nerv-section reveal" id="magi-console">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> MAGI SYSTEM // TRI-CORE CONSENSUS</h2>
+        <p class="section-sub">三贤人决议模拟 · 点击核心切换立场，或选择预设议题</p>
+      </div>
+    </div>
+    <div class="magi-console" id="magi-console-box">
+      <div class="magi-console-head">
+        <span>MAGI-01 // 决议模拟终端</span>
+        <span class="text-green"><span class="pulse-dot small"></span> LINK STABLE</span>
+      </div>
+      <div class="magi-cores">
+        <button class="magi-core" type="button" data-core="melchior" data-vote="approve">
+          <span class="core-id">MELCHIOR-1</span>
+          <span class="core-role">SCIENTIST // 科学家</span>
+          <span class="core-vote">APPROVE</span>
+          <span class="core-hint">点击切换立场</span>
+        </button>
+        <button class="magi-core" type="button" data-core="balthasar" data-vote="approve">
+          <span class="core-id">BALTHASAR-2</span>
+          <span class="core-role">MOTHER // 母亲</span>
+          <span class="core-vote">APPROVE</span>
+          <span class="core-hint">点击切换立场</span>
+        </button>
+        <button class="magi-core" type="button" data-core="casper" data-vote="hold">
+          <span class="core-id">CASPER-3</span>
+          <span class="core-role">WOMAN // 女性</span>
+          <span class="core-vote">HOLD</span>
+          <span class="core-hint">点击切换立场</span>
+        </button>
+      </div>
+      <div class="magi-meter">
+        <div class="magi-meter-head">
+          <span>CONSENSUS LEVEL</span>
+          <b id="magi-consensus-val">83%</b>
+          <span>VERDICT</span>
+          <b id="magi-verdict" class="text-green">APPROVED</b>
+        </div>
+        <div class="magi-track" aria-hidden="true"><div class="magi-fill" id="magi-fill" style="width:83%"></div></div>
+      </div>
+      <div class="magi-presets">
+        <span class="preset-label">预设议题</span>
+        <button type="button" class="preset-btn" data-preset="eva01">启动初号机</button>
+        <button type="button" class="preset-btn" data-preset="archive">开放观测档案</button>
+        <button type="button" class="preset-btn" data-preset="complement">人类补完计划</button>
+      </div>
+      <div class="magi-log" id="magi-log" aria-live="polite">&gt; 待机中。点击三贤人核心可切换立场，或选择预设议题。</div>
+    </div>
+  </section>
+
+  <section class="nerv-section reveal" id="departments">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> NERV DEPARTMENTS</h2>
+        <p class="section-sub">组织架构 · 特務機関 NERV 主要部门</p>
+      </div>
+    </div>
+    <div class="dept-grid">
+      <article class="dept-card"><span class="dept-code">D-01</span><h3>战术作战部</h3><p>负责 EVA 出动指挥、作战计划制定与现场战术调度，是 NERV 的第一线指挥核心。</p><span class="dept-meta">CHIEF // 葛城美里</span></article>
+      <article class="dept-card"><span class="dept-code">D-02</span><h3>技术开发部</h3><p>维护 EVA 机体、A10 神经连接与同步率测试系统，持续优化驾驶员与机体的神经接口。</p><span class="dept-meta">TECH // 赤木律子</span></article>
+      <article class="dept-card"><span class="dept-code">D-03</span><h3>MAGI 系统管理部</h3><p>管理 MELCHIOR、BALTHASAR、CASPER 三台超级计算机，为 NERV 提供决议与推演支持。</p><span class="dept-meta">SYSTEM // MAGI-01</span></article>
+      <article class="dept-card"><span class="dept-code">D-04</span><h3>保安部</h3><p>负责总部设施安保、权限审查与机密档案隔离，处理来自内部与外部的异常入侵。</p><span class="dept-meta">SECURITY // A-17 CLEARANCE</span></article>
+      <article class="dept-card"><span class="dept-code">D-05</span><h3>人工进化研究所</h3><p>研究人工进化、EVA 素体与人类补完相关课题，是 NERV 最深处的技术源头。</p><span class="dept-meta">R&amp;D // ARTIFICIAL EVOLUTION</span></article>
+      <article class="dept-card"><span class="dept-code">D-06</span><h3>中央教条区</h3><p>位于 Geofront 最底层的绝对禁区，以最高等级封印与监视为目标的核心设施。</p><span class="dept-meta">TERMINAL DOGMA // LEVEL-∞</span></article>
+    </div>
+  </section>
+
+  <section class="nerv-section reveal" id="geofront">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> THIRD TOKYO-3 // GEOFRONT LAYERS</h2>
+        <p class="section-sub">第三新东京市地下都市剖面 · 点击层级查看详情</p>
+      </div>
+    </div>
+    <div class="geo-panel">
+      <div class="geo-layers" role="group" aria-label="地下都市层级">
+        <button type="button" class="geo-layer active" data-title="第三新东京市地表" data-code="LAYER-00 // SURFACE" data-depth="0M" data-desc="可升降的都市建筑群，日常处于折叠收纳状态，仅在必要时升至地表。" data-status="CIVILIAN SECTOR">
+          <span class="geo-idx">00</span><span class="geo-name">地表都市</span><span class="geo-depth">0M</span>
+        </button>
+        <button type="button" class="geo-layer" data-title="都市装甲层" data-code="LAYER-01 // ARMOR" data-depth="-120M" data-desc="由特殊合金构成的防护装甲与升降机构，为整个 Geofront 提供第一道物理屏障。" data-status="DEFENSE GRID">
+          <span class="geo-idx">01</span><span class="geo-name">装甲防护层</span><span class="geo-depth">-120M</span>
+        </button>
+        <button type="button" class="geo-layer" data-title="NERV 总部" data-code="LAYER-02 // HQ" data-depth="-480M" data-desc="指挥中心、MAGI 机房、EVA 机库与驾驶员设施所在的巨型地下空洞。" data-status="COMMAND CENTER">
+          <span class="geo-idx">02</span><span class="geo-name">NERV 总部</span><span class="geo-depth">-480M</span>
+        </button>
+        <button type="button" class="geo-layer" data-title="中央教条区" data-code="LAYER-03 // DOGMA" data-depth="-1200M" data-desc="Geofront 最深处的绝对禁区，权限等级 ∞，仅少数人员获准进入。" data-status="LEVEL-∞ SEALED">
+          <span class="geo-idx">03</span><span class="geo-name">中央教条区</span><span class="geo-depth">-1200M</span>
+        </button>
+      </div>
+      <div class="geo-info" id="geo-info" aria-live="polite">
+        <div class="geo-info-code" id="geo-code">LAYER-00 // SURFACE</div>
+        <h3 class="geo-info-title" id="geo-title">第三新东京市地表</h3>
+        <p class="geo-info-desc" id="geo-desc">可升降的都市建筑群，日常处于折叠收纳状态，仅在必要时升至地表。</p>
+        <div class="geo-info-foot">
+          <span>DEPTH <b id="geo-depth">0M</b></span>
+          <span>STATUS <b id="geo-status" class="text-green">CIVILIAN SECTOR</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nerv-section reveal">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> RECENT OBSERVATION LOGS</h2>
+        <p class="section-sub">NERV 关联观测记录 · 最新 3 条</p>
+      </div>
+      <a class="btn btn-ghost" href="/archives/">全部档案</a>
+    </div>
+    <div class="nerv-log-list">
+      
+      <a class="nerv-log-item" href="/2026/12/29/at-field-alignment/">
+        <span class="nerv-log-date">2026.12.29</span>
+        <span class="nerv-log-title">AT Field 与 AI 对齐：EVA 教给我们的边界感</span>
+        <span class="nerv-log-arrow" aria-hidden="true">↗</span>
+      </a>
+      
+      <a class="nerv-log-item" href="/2026/12/27/multimodal/">
+        <span class="nerv-log-date">2026.12.27</span>
+        <span class="nerv-log-title">多模态大模型：当 AI 同时看见、听见与表达</span>
+        <span class="nerv-log-arrow" aria-hidden="true">↗</span>
+      </a>
+      
+      <a class="nerv-log-item" href="/2026/12/24/local-llm/">
+        <span class="nerv-log-date">2026.12.24</span>
+        <span class="nerv-log-title">本地大模型部署：Ollama 与量化模型上手指南</span>
+        <span class="nerv-log-arrow" aria-hidden="true">↗</span>
+      </a>
+      
+    </div>
+  </section>
+</section></main>
+    <footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote">江畔何人初见月，江月何年初照人。</p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/archives/">归档</a></li>
+        <li><a href="/categories/">分类</a></li>
+        <li><a href="/tags/">标签</a></li>
+        <li><a href="/nerv/">NERV 指令中枢</a></li>
+        <li><a href="/unit-08/">EVA-08 × 真希波</a></li>
+        <li><a href="/about/">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+        <li><span class="dot-pink">●</span> EVA-08: <span class="text-pink">MARI READY</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lawliet Lee</span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = {"terminalLines":["INITIALIZING MAGI SYSTEM ... OK","LOADING NEURAL WEIGHTS: 10.7B PARAMS ... OK","A.T. FIELD GENERATOR: DEPLOYED","SYNC RATIO 98.7% — WELCOME TO EVANGELION // AI","PATTERN: BLUE — ALL SYSTEMS NOMINAL"]};
+  </script>
+  
+<script src="/js/eva-ai.js"></script>
+
+  
+<script src="/js/eva-pages.js"></script>
+
+  
+<script src="/js/eva-unit08.js"></script>
+
+</body>
+</html>
