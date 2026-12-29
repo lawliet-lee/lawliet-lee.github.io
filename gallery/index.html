@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>EVA 视觉档案 | EVANGELION</title>
+  <meta name="description" content="EVA 照片墙：真希波 cosplay、NERV 总部、第三新东京市、EVA 主题店与展览的公开授权摄影图集。">
+  <meta name="keywords" content="EVA, AI, 大模型, LLM, Agent, RAG, Transformer, 深度学习, 心理学, 哲学">
+  <meta name="author" content="Lawliet Lee">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EVA 视觉档案 | EVANGELION">
+  <meta property="og:description" content="EVA 照片墙：真希波 cosplay、NERV 总部、第三新东京市、EVA 主题店与展览的公开授权摄影图集。">
+  <meta property="og:site_name" content="EVANGELION">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="EVANGELION" href="/atom.xml">
+  
+<link rel="stylesheet" href="/css/eva-ai.css">
+
+  
+<link rel="stylesheet" href="/css/eva-pages.css">
+
+  
+  
+<link rel="stylesheet" href="/css/eva-gallery.css">
+
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+</head>
+
+<body class="page-default page-gallery">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  
+  
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="EVANGELION 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">EVANGELION</span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/archives/">归档</a>
+      <a class="nav-link" href="/categories/">分类</a>
+      <a class="nav-link" href="/tags/">标签</a>
+      <a class="nav-link nav-link-nerv" href="/nerv/">NERV</a>
+      <a class="nav-link nav-link-eva08" href="/unit-08/">EVA-08</a>
+      <a class="nav-link active" href="/gallery/">图集</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>
+  <div class="site-shell">
+    <main class="site-main">
+<section class="gallery-shell">
+  <header class="post-hero gallery-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">HOME</a><span>/</span>
+      <span class="crumb-current">PHOTO WALL</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot pink"></span> EVA VISUAL ARCHIVE // PHOTO WALL
+      <span class="chip chip-pink">12 FRAMES</span>
+      <span class="chip chip-green">CC LICENSED</span>
+    </div>
+    <div class="gallery-hero-grid">
+      <div class="gallery-hero-copy">
+        <h1 class="post-title gallery-title" data-text="EVA 视觉档案">EVA 视觉档案</h1>
+        <p class="gallery-lead">从真希波的赛车女郎 cosplay，到 NERV 总部走廊、第三新东京市立体模型与 EVA 主题展览——一面由 12 张公开授权摄影组成的照片墙。</p>
+        <div class="gallery-hero-actions">
+          <a class="btn btn-pink" href="#photo-wall">浏览照片墙 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#credits">图片版权与致谢</a>
+        </div>
+        <div class="gallery-stats">
+          <div class="gallery-stat"><span>FRAMES</span><b>12</b></div>
+          <div class="gallery-stat"><span>MARI</span><b>4</b></div>
+          <div class="gallery-stat"><span>LICENSE</span><b>CC / CC0</b></div>
+          <div class="gallery-stat"><span>SOURCE</span><b>COMMONS</b></div>
+        </div>
+      </div>
+      <div class="gallery-hero-mosaic" aria-hidden="true">
+        
+        <a class="gallery-mosaic-tile" href="#photo-wall" tabindex="-1">
+          <img src="/images/eva-gallery/thumbs/mari-fanimecon-2023.jpg" alt="" loading="lazy" decoding="async">
+          <span>01</span>
+        </a>
+        
+        <a class="gallery-mosaic-tile" href="#photo-wall" tabindex="-1">
+          <img src="/images/eva-gallery/thumbs/mari-saki-2022.jpg" alt="" loading="lazy" decoding="async">
+          <span>02</span>
+        </a>
+        
+        <a class="gallery-mosaic-tile" href="#photo-wall" tabindex="-1">
+          <img src="/images/eva-gallery/thumbs/mari-comiket-82.jpg" alt="" loading="lazy" decoding="async">
+          <span>03</span>
+        </a>
+        
+        <a class="gallery-mosaic-tile" href="#photo-wall" tabindex="-1">
+          <img src="/images/eva-gallery/thumbs/mari-beryl-salute.jpg" alt="" loading="lazy" decoding="async">
+          <span>04</span>
+        </a>
+        
+      </div>
+    </div>
+  </header>
+
+  <div class="gallery-toolbar reveal">
+    <div class="gallery-filters" role="group" aria-label="筛选照片类别">
+      
+      <button type="button" class="gallery-filter active" data-filter="all">
+        ALL <span class="filter-count">12</span>
+      </button>
+      
+      <button type="button" class="gallery-filter" data-filter="mari">
+        MARI <span class="filter-count">4</span>
+      </button>
+      
+      <button type="button" class="gallery-filter" data-filter="world">
+        EVA WORLD <span class="filter-count">6</span>
+      </button>
+      
+      <button type="button" class="gallery-filter" data-filter="exhibit">
+        EXHIBIT <span class="filter-count">2</span>
+      </button>
+      
+    </div>
+    <div class="gallery-count" id="gallery-count">SHOWING 12 / 12</div>
+  </div>
+
+  <section class="photo-wall" id="photo-wall" aria-label="EVA 照片墙">
+    
+    <figure class="photo-card" data-cat="mari" data-index="0">
+      <button type="button" class="photo-trigger" aria-label="查看大图：真希波 · FanimeCon 2023"
+        data-full="/images/eva-gallery/full/mari-fanimecon-2023.jpg"
+        data-title="真希波 · FanimeCon 2023"
+        data-desc="红色赛车女郎风战斗服与标志性眼镜，FanimeCon 2023 上的真希波 cosplay。"
+        data-badge="MARI"
+        data-credit="LX-Designs"
+        data-license="CC BY-SA 2.0"
+        data-license-url="https://creativecommons.org/licenses/by-sa/2.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Cosplay_of_Mari_Illustrious_Makinami_from_Neon_Genesis_Evangelion_at_FanimeCon_2023_(53055068217).jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/mari-fanimecon-2023.jpg" alt="真希波 · FanimeCon 2023" width="1200" height="1800" loading="lazy" decoding="async">
+        <span class="photo-index">01</span>
+        <span class="photo-badge">MARI</span>
+        <span class="photo-overlay">
+          <span class="photo-title">真希波 · FanimeCon 2023</span>
+          <span class="photo-credit">LX-Designs // CC BY-SA 2.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">红色赛车女郎风战斗服与标志性眼镜，FanimeCon 2023 上的真希波 cosplay。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="mari" data-index="1">
+      <button type="button" class="photo-trigger" aria-label="查看大图：真希波 · Saki / 2022"
+        data-full="/images/eva-gallery/full/mari-saki-2022.jpg"
+        data-title="真希波 · Saki / 2022"
+        data-desc="第 12 届台湾原创嘉年华，Saki 的真希波赛车女郎装正面站姿。"
+        data-badge="MARI"
+        data-credit="Solomon203"
+        data-license="CC BY-SA 4.0"
+        data-license-url="https://creativecommons.org/licenses/by-sa/4.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Saki_as_Mari_Illustrious_Makinami_standing,_front_view_20220109a.jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/mari-saki-2022.jpg" alt="真希波 · Saki / 2022" width="1012" height="1800" loading="lazy" decoding="async">
+        <span class="photo-index">02</span>
+        <span class="photo-badge">MARI</span>
+        <span class="photo-overlay">
+          <span class="photo-title">真希波 · Saki / 2022</span>
+          <span class="photo-credit">Solomon203 // CC BY-SA 4.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">第 12 届台湾原创嘉年华，Saki 的真希波赛车女郎装正面站姿。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="mari" data-index="2">
+      <button type="button" class="photo-trigger" aria-label="查看大图：真希波 · Comic Market 82"
+        data-full="/images/eva-gallery/full/mari-comiket-82.jpg"
+        data-title="真希波 · Comic Market 82"
+        data-desc="Comic Market 82 场外的真希波 cosplayer，经典的白粉赛车服配色。"
+        data-badge="MARI"
+        data-credit="Hikaru Kazushime"
+        data-license="CC BY-SA 2.0"
+        data-license-url="https://creativecommons.org/licenses/by-sa/2.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Cosplayer_of_Mari_Illustrious_Makinami_at_Comic_Market_82_20120812.jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/mari-comiket-82.jpg" alt="真希波 · Comic Market 82" width="1000" height="1500" loading="lazy" decoding="async">
+        <span class="photo-index">03</span>
+        <span class="photo-badge">MARI</span>
+        <span class="photo-overlay">
+          <span class="photo-title">真希波 · Comic Market 82</span>
+          <span class="photo-credit">Hikaru Kazushime // CC BY-SA 2.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">Comic Market 82 场外的真希波 cosplayer，经典的白粉赛车服配色。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="mari" data-index="3">
+      <button type="button" class="photo-trigger" aria-label="查看大图：真希波 · Beryl 举手礼"
+        data-full="/images/eva-gallery/full/mari-beryl-salute.jpg"
+        data-title="真希波 · Beryl 举手礼"
+        data-desc="Beryl（贝莉莓）在第 46 届台湾同人志贩售会上的真希波赛车女郎风站姿。"
+        data-badge="MARI"
+        data-credit="kxz Chen"
+        data-license="CC BY-SA 2.0"
+        data-license-url="https://creativecommons.org/licenses/by-sa/2.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Beryl_as_Mari_Illustrious_Makinami_saluting_(36443648315).jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/mari-beryl-salute.jpg" alt="真希波 · Beryl 举手礼" width="1280" height="1600" loading="lazy" decoding="async">
+        <span class="photo-index">04</span>
+        <span class="photo-badge">MARI</span>
+        <span class="photo-overlay">
+          <span class="photo-title">真希波 · Beryl 举手礼</span>
+          <span class="photo-credit">kxz Chen // CC BY-SA 2.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">Beryl（贝莉莓）在第 46 届台湾同人志贩售会上的真希波赛车女郎风站姿。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="world" data-index="4">
+      <button type="button" class="photo-trigger" aria-label="查看大图：EVA 全员 · FanimeCon 2023"
+        data-full="/images/eva-gallery/full/eva-cosplay-group.jpg"
+        data-title="EVA 全员 · FanimeCon 2023"
+        data-desc="从真嗣、明日香、绫波丽到真希波、美里、碇源堂与 Pen Pen 的 EVA 全员 cosplay 合影。"
+        data-badge="EVA WORLD"
+        data-credit="LX-Designs"
+        data-license="CC BY-SA 2.0"
+        data-license-url="https://creativecommons.org/licenses/by-sa/2.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Cosplay_of_Shinji_Ikari,_Asuka_Langley_Soryu,_Rei_Ayanami,_Mari_Illustrious_Makinami,_Misato_Katsuragi,_Gendo_Ikari_and_Pen_Pen_from_Neon_Genesis_Evangelion_at_FanimeCon_(53056132983).jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/eva-cosplay-group.jpg" alt="EVA 全员 · FanimeCon 2023" width="1280" height="853" loading="lazy" decoding="async">
+        <span class="photo-index">05</span>
+        <span class="photo-badge">EVA WORLD</span>
+        <span class="photo-overlay">
+          <span class="photo-title">EVA 全员 · FanimeCon 2023</span>
+          <span class="photo-credit">LX-Designs // CC BY-SA 2.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">从真嗣、明日香、绫波丽到真希波、美里、碇源堂与 Pen Pen 的 EVA 全员 cosplay 合影。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="world" data-index="5">
+      <button type="button" class="photo-trigger" aria-label="查看大图：Evangelion World 入口"
+        data-full="/images/eva-gallery/full/evangelion-world-entrance.jpg"
+        data-title="Evangelion World 入口"
+        data-desc="富士急高原乐园的 Evangelion World 入口，紫与荧光绿的标志性配色。"
+        data-badge="EVA WORLD"
+        data-credit="Dick Thomas Johnson"
+        data-license="CC BY 2.0"
+        data-license-url="https://creativecommons.org/licenses/by/2.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Evangelion_Fuji-Q_Highland_World.jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/evangelion-world-entrance.jpg" alt="Evangelion World 入口" width="1280" height="960" loading="lazy" decoding="async">
+        <span class="photo-index">06</span>
+        <span class="photo-badge">EVA WORLD</span>
+        <span class="photo-overlay">
+          <span class="photo-title">Evangelion World 入口</span>
+          <span class="photo-credit">Dick Thomas Johnson // CC BY 2.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">富士急高原乐园的 Evangelion World 入口，紫与荧光绿的标志性配色。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="world" data-index="6">
+      <button type="button" class="photo-trigger" aria-label="查看大图：NERV 总部走廊"
+        data-full="/images/eva-gallery/full/nerv-hq-corridor.jpg"
+        data-title="NERV 总部走廊"
+        data-desc="富士急高原乐园内复刻的 NERV 总部走廊：绿色墙面、红色警戒条与冷白灯光。"
+        data-badge="EVA WORLD"
+        data-credit="Jordi Sanchez"
+        data-license="CC BY-SA 2.0"
+        data-license-url="https://creativecommons.org/licenses/by-sa/2.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Nerv_HQ_Fuji_Q_Land.jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/nerv-hq-corridor.jpg" alt="NERV 总部走廊" width="1280" height="1707" loading="lazy" decoding="async">
+        <span class="photo-index">07</span>
+        <span class="photo-badge">EVA WORLD</span>
+        <span class="photo-overlay">
+          <span class="photo-title">NERV 总部走廊</span>
+          <span class="photo-credit">Jordi Sanchez // CC BY-SA 2.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">富士急高原乐园内复刻的 NERV 总部走廊：绿色墙面、红色警戒条与冷白灯光。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="world" data-index="7">
+      <button type="button" class="photo-trigger" aria-label="查看大图：第三新东京市立体模型"
+        data-full="/images/eva-gallery/full/tokyo-3-diorama.jpg"
+        data-title="第三新东京市立体模型"
+        data-desc="再现第 3 新东京市与 NERV 总部的巨型立体模型，俯瞰都市升降结构与地下空洞。"
+        data-badge="EVA WORLD"
+        data-credit="Amaterasu 1-1"
+        data-license="CC BY-SA 4.0"
+        data-license-url="https://creativecommons.org/licenses/by-sa/4.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Tokyo-3_2.jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/tokyo-3-diorama.jpg" alt="第三新东京市立体模型" width="1280" height="960" loading="lazy" decoding="async">
+        <span class="photo-index">08</span>
+        <span class="photo-badge">EVA WORLD</span>
+        <span class="photo-overlay">
+          <span class="photo-title">第三新东京市立体模型</span>
+          <span class="photo-credit">Amaterasu 1-1 // CC BY-SA 4.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">再现第 3 新东京市与 NERV 总部的巨型立体模型，俯瞰都市升降结构与地下空洞。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="world" data-index="8">
+      <button type="button" class="photo-trigger" aria-label="查看大图：シン・ハママツ 站名牌"
+        data-full="/images/eva-gallery/full/shin-hamamatsu-sign.jpg"
+        data-title="シン・ハママツ 站名牌"
+        data-desc="远州铁道新滨松站的《新·福音战士剧场版》联动站名牌，EVA 风格的蓝色标识。"
+        data-badge="EVA WORLD"
+        data-credit="Rsa"
+        data-license="CC BY-SA 3.0"
+        data-license-url="https://creativecommons.org/licenses/by-sa/3.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Shin-Hamamatsu_Station_Evangelion_station_sign_20220101.jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/shin-hamamatsu-sign.jpg" alt="シン・ハママツ 站名牌" width="1280" height="853" loading="lazy" decoding="async">
+        <span class="photo-index">09</span>
+        <span class="photo-badge">EVA WORLD</span>
+        <span class="photo-overlay">
+          <span class="photo-title">シン・ハママツ 站名牌</span>
+          <span class="photo-credit">Rsa // CC BY-SA 3.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">远州铁道新滨松站的《新·福音战士剧场版》联动站名牌，EVA 风格的蓝色标识。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="world" data-index="9">
+      <button type="button" class="photo-trigger" aria-label="查看大图：第3新东京市罗森便利店"
+        data-full="/images/eva-gallery/full/lawson-tokyo-3.jpg"
+        data-title="第3新东京市罗森便利店"
+        data-desc="以第 3 新东京市为主题的罗森便利店，紫色天桥与专属招牌。"
+        data-badge="EVA WORLD"
+        data-credit="cage.okada"
+        data-license="CC BY 2.0"
+        data-license-url="https://creativecommons.org/licenses/by/2.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E7%AC%AC3%E6%96%B0%E6%9D%B1%E4%BA%AC%E5%B8%82%E5%8D%97%E5%BA%97_(15797727773)_(2).jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/lawson-tokyo-3.jpg" alt="第3新东京市罗森便利店" width="1280" height="1707" loading="lazy" decoding="async">
+        <span class="photo-index">10</span>
+        <span class="photo-badge">EVA WORLD</span>
+        <span class="photo-overlay">
+          <span class="photo-title">第3新东京市罗森便利店</span>
+          <span class="photo-credit">cage.okada // CC BY 2.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">以第 3 新东京市为主题的罗森便利店，紫色天桥与专属招牌。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="exhibit" data-index="10">
+      <button type="button" class="photo-trigger" aria-label="查看大图：Rebuild of Evangelion 站内广告"
+        data-full="/images/eva-gallery/full/rebuild-ad-odori.jpg"
+        data-title="Rebuild of Evangelion 站内广告"
+        data-desc="札幌市营地下铁大通站内的 Rebuild of Evangelion 蓝光与 DVD 广告，橙色视觉非常醒目。"
+        data-badge="EXHIBIT"
+        data-credit="Ninosan"
+        data-license="CC0"
+        data-license-url="https://creativecommons.org/publicdomain/zero/1.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Rebuild_of_Evangelion_advertisement_at_Odori_station.jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/rebuild-ad-odori.jpg" alt="Rebuild of Evangelion 站内广告" width="1280" height="960" loading="lazy" decoding="async">
+        <span class="photo-index">11</span>
+        <span class="photo-badge">EXHIBIT</span>
+        <span class="photo-overlay">
+          <span class="photo-title">Rebuild of Evangelion 站内广告</span>
+          <span class="photo-credit">Ninosan // CC0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">札幌市营地下铁大通站内的 Rebuild of Evangelion 蓝光与 DVD 广告，橙色视觉非常醒目。</figcaption>
+    </figure>
+    
+    <figure class="photo-card" data-cat="exhibit" data-index="11">
+      <button type="button" class="photo-trigger" aria-label="查看大图：中京电视台 EVA 展览"
+        data-full="/images/eva-gallery/full/chukyo-tv-exhibition.jpg"
+        data-title="中京电视台 EVA 展览"
+        data-desc="「エヴァンゲリオン中京圏プロジェクト」期间，被装饰成 EVA 风格的 粉色展厅与展示墙。"
+        data-badge="EXHIBIT"
+        data-credit="KKPCW"
+        data-license="CC BY-SA 4.0"
+        data-license-url="https://creativecommons.org/licenses/by-sa/4.0/"
+        data-source="https://commons.wikimedia.org/wiki/File:Chukyo_TV_headquarters_decorated_like_Evangelion_-_1.jpg">
+        <img class="photo-img" src="/images/eva-gallery/thumbs/chukyo-tv-exhibition.jpg" alt="中京电视台 EVA 展览" width="1280" height="960" loading="lazy" decoding="async">
+        <span class="photo-index">12</span>
+        <span class="photo-badge">EXHIBIT</span>
+        <span class="photo-overlay">
+          <span class="photo-title">中京电视台 EVA 展览</span>
+          <span class="photo-credit">KKPCW // CC BY-SA 4.0</span>
+          <span class="photo-zoom">VIEW FULL <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
+      <figcaption class="photo-cap">「エヴァンゲリオン中京圏プロジェクト」期间，被装饰成 EVA 风格的 粉色展厅与展示墙。</figcaption>
+    </figure>
+    
+  </section>
+  <div class="gallery-empty" id="gallery-empty" hidden>NO FRAME FOUND // 没有匹配的照片</div>
+
+  <section class="gallery-credits reveal" id="credits">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title"><span class="hash">//</span> IMAGE CREDITS</h2>
+        <p class="section-sub">图片来源与授权 · 全部来自 Wikimedia Commons</p>
+      </div>
+    </div>
+    <div class="credit-grid">
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Cosplay_of_Mari_Illustrious_Makinami_from_Neon_Genesis_Evangelion_at_FanimeCon_2023_(53055068217).jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">01</span>
+        <span class="credit-title">真希波 · FanimeCon 2023</span>
+        <span class="credit-meta">LX-Designs · <span class="credit-license">CC BY-SA 2.0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Saki_as_Mari_Illustrious_Makinami_standing,_front_view_20220109a.jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">02</span>
+        <span class="credit-title">真希波 · Saki / 2022</span>
+        <span class="credit-meta">Solomon203 · <span class="credit-license">CC BY-SA 4.0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Cosplayer_of_Mari_Illustrious_Makinami_at_Comic_Market_82_20120812.jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">03</span>
+        <span class="credit-title">真希波 · Comic Market 82</span>
+        <span class="credit-meta">Hikaru Kazushime · <span class="credit-license">CC BY-SA 2.0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Beryl_as_Mari_Illustrious_Makinami_saluting_(36443648315).jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">04</span>
+        <span class="credit-title">真希波 · Beryl 举手礼</span>
+        <span class="credit-meta">kxz Chen · <span class="credit-license">CC BY-SA 2.0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Cosplay_of_Shinji_Ikari,_Asuka_Langley_Soryu,_Rei_Ayanami,_Mari_Illustrious_Makinami,_Misato_Katsuragi,_Gendo_Ikari_and_Pen_Pen_from_Neon_Genesis_Evangelion_at_FanimeCon_(53056132983).jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">05</span>
+        <span class="credit-title">EVA 全员 · FanimeCon 2023</span>
+        <span class="credit-meta">LX-Designs · <span class="credit-license">CC BY-SA 2.0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Evangelion_Fuji-Q_Highland_World.jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">06</span>
+        <span class="credit-title">Evangelion World 入口</span>
+        <span class="credit-meta">Dick Thomas Johnson · <span class="credit-license">CC BY 2.0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Nerv_HQ_Fuji_Q_Land.jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">07</span>
+        <span class="credit-title">NERV 总部走廊</span>
+        <span class="credit-meta">Jordi Sanchez · <span class="credit-license">CC BY-SA 2.0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Tokyo-3_2.jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">08</span>
+        <span class="credit-title">第三新东京市立体模型</span>
+        <span class="credit-meta">Amaterasu 1-1 · <span class="credit-license">CC BY-SA 4.0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Shin-Hamamatsu_Station_Evangelion_station_sign_20220101.jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">09</span>
+        <span class="credit-title">シン・ハママツ 站名牌</span>
+        <span class="credit-meta">Rsa · <span class="credit-license">CC BY-SA 3.0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E7%AC%AC3%E6%96%B0%E6%9D%B1%E4%BA%AC%E5%B8%82%E5%8D%97%E5%BA%97_(15797727773)_(2).jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">10</span>
+        <span class="credit-title">第3新东京市罗森便利店</span>
+        <span class="credit-meta">cage.okada · <span class="credit-license">CC BY 2.0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Rebuild_of_Evangelion_advertisement_at_Odori_station.jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">11</span>
+        <span class="credit-title">Rebuild of Evangelion 站内广告</span>
+        <span class="credit-meta">Ninosan · <span class="credit-license">CC0</span></span>
+      </a>
+      
+      <a class="credit-item" href="https://commons.wikimedia.org/wiki/File:Chukyo_TV_headquarters_decorated_like_Evangelion_-_1.jpg" target="_blank" rel="noopener noreferrer" title="查看原始文件页">
+        <span class="credit-no">12</span>
+        <span class="credit-title">中京电视台 EVA 展览</span>
+        <span class="credit-meta">KKPCW · <span class="credit-license">CC BY-SA 4.0</span></span>
+      </a>
+      
+    </div>
+    <p class="gallery-disclaimer">// 图片来自 Wikimedia Commons，依据各自 CC / CC0 许可展示并署名；原作角色与作品版权归 Khara / 庵野秀明及相应权利方所有。本页为非商业同人观测站展示，如权利人要求可随时移除。</p>
+  </section>
+</section>
+
+<div class="lightbox" id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="图片查看器">
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭图片查看器">×</button>
+  <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="上一张">←</button>
+  <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="下一张">→</button>
+  <figure class="lightbox-figure">
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <figcaption class="lightbox-info">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lightbox-counter">01 / 12</span>
+        <span class="lightbox-badge" id="lightbox-badge">MARI</span>
+      </div>
+      <h3 class="lightbox-title" id="lightbox-title"></h3>
+      <p class="lightbox-desc" id="lightbox-desc"></p>
+      <div class="lightbox-meta">
+        <span class="lightbox-credit" id="lightbox-credit"></span>
+        <a class="lightbox-license" id="lightbox-license" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <a class="lightbox-source" id="lightbox-source" href="#" target="_blank" rel="noopener noreferrer">SOURCE ↗</a>
+      </div>
+    </figcaption>
+  </figure>
+</div></main>
+    <footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote">江畔何人初见月，江月何年初照人。</p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/archives/">归档</a></li>
+        <li><a href="/categories/">分类</a></li>
+        <li><a href="/tags/">标签</a></li>
+        <li><a href="/nerv/">NERV 指令中枢</a></li>
+        <li><a href="/unit-08/">EVA-08 × 真希波</a></li>
+        <li><a href="/gallery/">EVA 视觉档案</a></li>
+        <li><a href="/about/">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+        <li><span class="dot-pink">●</span> EVA-08: <span class="text-pink">MARI READY</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lawliet Lee</span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = {"terminalLines":["INITIALIZING MAGI SYSTEM ... OK","LOADING NEURAL WEIGHTS: 10.7B PARAMS ... OK","A.T. FIELD GENERATOR: DEPLOYED","SYNC RATIO 98.7% — WELCOME TO EVANGELION // AI","PATTERN: BLUE — ALL SYSTEMS NOMINAL"]};
+  </script>
+  
+<script src="/js/eva-ai.js"></script>
+
+  
+<script src="/js/eva-pages.js"></script>
+
+  
+<script src="/js/eva-unit08.js"></script>
+
+  
+<script src="/js/eva-gallery.js"></script>
+
+</body>
+</html>
