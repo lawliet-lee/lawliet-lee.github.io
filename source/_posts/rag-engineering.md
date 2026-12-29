@@ -1,7 +1,7 @@
 ---
 title: "RAG 实战：把私有知识接入大模型"
 date: 2026-12-15 21:00:00
-categories: AI
+categories: 大模型
 tags: [RAG, 检索增强, 工程实践]
 description: "从切块、向量化、混合检索到重排与评估，梳理一套可以落地的 RAG 工程流水线。"
 ---

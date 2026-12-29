@@ -2,7 +2,7 @@
 title: "AT Field 与 AI 对齐：EVA 教给我们的边界感"
 date: 2026-12-29 13:00:00
 categories: AI
-tags: [AI安全, 对齐, EVA, 思考]
+tags: [AI安全, 对齐, 人类监督, EVA]
 description: "从 EVA 中的 AT Field 与人类补完计划出发，聊聊 AI 对齐、权限边界与人类监督。"
 ---
 

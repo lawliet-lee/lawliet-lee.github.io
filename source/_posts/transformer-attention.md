@@ -1,8 +1,8 @@
 ---
 title: "Transformer 与自注意力：让模型真正「看见」上下文"
 date: 2026-12-10 20:30:00
-categories: AI
-tags: [Transformer, 注意力机制, 大模型]
+categories: 大模型
+tags: [Transformer, 自注意力, 注意力机制]
 description: "从序列建模的痛点到 Q/K/V、缩放点积注意力与多头机制，梳理 Transformer 的核心直觉与工程细节。"
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "本地大模型部署：Ollama 与量化模型上手指南"
 date: 2026-12-24 20:00:00
-categories: AI
+categories: 大模型
 tags: [Ollama, 量化, 本地部署, 开源模型]
 description: "从量化基础、显存估算到 Ollama 安装、Modelfile 定制与 API 调用，一份可落地的本地大模型上手指南。"
 ---

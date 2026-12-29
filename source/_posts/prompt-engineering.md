@@ -1,8 +1,8 @@
 ---
 title: "提示词工程：写给模型的一封结构化需求邮件"
 date: 2026-12-21 20:10:00
-categories: AI
-tags: [Prompt, 提示词, 协作]
+categories: 大模型
+tags: [提示词工程, Prompt, 结构化输出]
 description: "把提示词当作给模型的需求文档：六要素框架、少样本示例、结构化输出与反模式清单。"
 ---
 
