@@ -31,6 +31,8 @@
     var sourceEl = document.getElementById('lightbox-source');
     var prevBtn = document.getElementById('lightbox-prev');
     var nextBtn = document.getElementById('lightbox-next');
+    var siteShell = document.querySelector('.site-shell');
+    var siteHeader = document.getElementById('site-header');
 
     var visibleCards = cards.slice();
     var currentIndex = 0;
@@ -125,10 +127,21 @@
       if (descEl) descEl.textContent = d.desc;
       if (creditEl) creditEl.textContent = d.credit;
       if (licenseEl) {
-        licenseEl.textContent = d.license;
-        licenseEl.href = d.licenseUrl || '#';
+        licenseEl.textContent = d.license || '';
+        if (d.licenseUrl) {
+          licenseEl.href = d.licenseUrl;
+        } else {
+          licenseEl.removeAttribute('href');
+        }
       }
-      if (sourceEl) sourceEl.href = d.source || '#';
+      if (sourceEl) {
+        if (d.source) {
+          sourceEl.href = d.source;
+          sourceEl.style.display = '';
+        } else {
+          sourceEl.style.display = 'none';
+        }
+      }
 
       preload(visibleCards[(currentIndex + 1) % len]);
       preload(visibleCards[(currentIndex - 1 + len) % len]);
@@ -145,6 +158,8 @@
       lightbox.hidden = false;
       lightbox.removeAttribute('hidden');
       document.body.classList.add('lightbox-open');
+      if (siteShell) siteShell.setAttribute('inert', '');
+      if (siteHeader) siteHeader.setAttribute('inert', '');
       render(idx);
       var closeBtn = lightbox.querySelector('.lightbox-close');
       if (closeBtn) closeBtn.focus();
@@ -155,6 +170,8 @@
       lightbox.hidden = true;
       lightbox.setAttribute('hidden', '');
       document.body.classList.remove('lightbox-open');
+      if (siteShell) siteShell.removeAttribute('inert');
+      if (siteHeader) siteHeader.removeAttribute('inert');
       lightbox.classList.remove('is-loading');
       if (lastFocused && typeof lastFocused.focus === 'function') {
         lastFocused.focus();
@@ -186,8 +203,28 @@
     if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
 
+    function trapFocus(e) {
+      var nodes = Array.prototype.slice.call(
+        lightbox.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+      ).filter(function (el) { return el.offsetParent !== null; });
+      if (!nodes.length) return;
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
     document.addEventListener('keydown', function (e) {
       if (lightbox.hidden) return;
+      if (e.key === 'Tab') {
+        trapFocus(e);
+        return;
+      }
       if (e.key === 'Escape' || e.key === 'Esc') {
         closeLightbox();
       } else if (e.key === 'ArrowLeft') {
