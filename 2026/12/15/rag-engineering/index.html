@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>RAG 实战：把私有知识接入大模型 | EVANGELION</title>
+  <meta name="description" content="从切块、向量化、混合检索到重排与评估，梳理一套可以落地的 RAG 工程流水线。">
+  <meta name="keywords" content="EVA, AI, 大模型, LLM, Agent, RAG, Transformer, 深度学习">
+  <meta name="author" content="Lawliet Lee">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RAG 实战：把私有知识接入大模型 | EVANGELION">
+  <meta property="og:description" content="从切块、向量化、混合检索到重排与评估，梳理一套可以落地的 RAG 工程流水线。">
+  <meta property="og:site_name" content="EVANGELION">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="EVANGELION" href="/atom.xml">
+  
+<link rel="stylesheet" href="/css/eva-ai.css">
+
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+</head>
+<body class="page-post">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  
+  <div class="read-progress" aria-hidden="true"><div class="read-fill" id="read-fill"></div></div>
+  
+  
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="EVANGELION 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">EVANGELION</span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/archives/">归档</a>
+      <a class="nav-link" href="/categories/">分类</a>
+      <a class="nav-link" href="/tags/">标签</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>
+
+  <div class="site-shell">
+    <main class="site-main">
+<article class="post-shell">
+  <header class="post-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">HOME</a><span>/</span>
+      <a href="/archives/">LOG</a><span>/</span>
+      <span class="crumb-current">RAG 实战：把私有知识接入大模型</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot"></span> TRANSMISSION // 2026-12-15 21:00
+      <span class="chip chip-purple">ENCRYPTED LOG</span>
+    </div>
+    <h1 class="post-title" data-text="RAG 实战：把私有知识接入大模型">RAG 实战：把私有知识接入大模型</h1>
+    <div class="post-hud">
+      <div class="hud-cell"><span class="hud-key">DATE</span><span class="hud-val">2026.12.15</span></div>
+      <div class="hud-cell"><span class="hud-key">CHARS</span><span class="hud-val">2401</span></div>
+      <div class="hud-cell"><span class="hud-key">READ</span><span class="hud-val">~7 MIN</span></div>
+      <div class="hud-cell"><span class="hud-key">STATUS</span><span class="hud-val text-green">DECRYPTED</span></div>
+    </div>
+    
+    <div class="post-taxonomy">
+      <div class="tax-group">
+        <span class="tax-label">CAT</span>
+        <a class="cat-chip" href="/categories/AI/">AI</a>
+      </div>
+      <div class="tax-group">
+        <span class="tax-label">TAGS</span>
+        <a class="tag-chip" href="/tags/RAG/"># RAG</a><a class="tag-chip" href="/tags/%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA/"># 检索增强</a><a class="tag-chip" href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/"># 工程实践</a>
+      </div>
+    </div>
+    
+  </header>
+
+  <div class="post-layout">
+    <aside class="post-aside" aria-hidden="true">
+      <div class="aside-sticky">
+        <div class="aside-label">AT FIELD</div>
+        <svg class="aside-hex" viewBox="0 0 120 120">
+          <polygon points="60,8 105,34 105,86 60,112 15,86 15,34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="60,28 86,43 86,77 60,92 34,77 34,43" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="60" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="52" stroke="currentColor" stroke-width="1"/>
+          <line x1="60" y1="68" x2="60" y2="100" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div class="aside-readout"><span>SYNC</span><b id="post-sync">0.0%</b></div>
+        <div class="aside-line"></div>
+        <div class="aside-meta">ENTRY<br><b>2026</b></div>
+      </div>
+    </aside>
+    <div class="post-content markdown-body" id="post-content">
+      <blockquote>
+<p>大模型知道世界上大部分公开知识，却不知道你公司昨天刚写的接口文档。RAG（Retrieval-Augmented Generation，检索增强生成）就是连接「模型通用能力」与「私有知识」的那根脐带。</p>
+</blockquote>
+<h2 id="一、RAG-到底解决什么问题"><a href="#一、RAG-到底解决什么问题" class="headerlink" title="一、RAG 到底解决什么问题"></a>一、RAG 到底解决什么问题</h2><p>在没有 RAG 的情况下，让模型回答私有知识通常有三条路：继续预训练、微调，或者把资料直接塞进提示词。前两者成本高、更新慢，第三者又受上下文长度和费用限制，而且很容易「大海捞针」失败。</p>
+<p>RAG 的思路非常直接：</p>
+<ol>
+<li>用户提问时，先去知识库里<strong>检索</strong>出最相关的若干片段；</li>
+<li>把这些片段作为上下文，与问题一起<strong>交给模型</strong>；</li>
+<li>模型基于证据生成答案，并尽量标注<strong>引用来源</strong>。</li>
+</ol>
+<p>它带来的核心收益是：知识实时可更新、答案可追溯、成本可控、无需重新训练模型。</p>
+<h2 id="二、一条完整的-RAG-流水线"><a href="#二、一条完整的-RAG-流水线" class="headerlink" title="二、一条完整的 RAG 流水线"></a>二、一条完整的 RAG 流水线</h2><p>一条生产级 RAG 链路通常包含六个阶段：</p>
+<ol>
+<li><strong>数据接入</strong>：文档、Markdown、PDF、网页、数据库、工单系统。</li>
+<li><strong>清洗与解析</strong>：去噪、版面还原、表格与代码块保留、元数据抽取。</li>
+<li><strong>切块与向量化</strong>：按语义切分，生成 Embedding 并写入向量库。</li>
+<li><strong>检索</strong>：向量检索 + 关键词检索（BM25）+ 元数据过滤。</li>
+<li><strong>重排与压缩</strong>：Cross-Encoder 重排、去重、上下文压缩。</li>
+<li><strong>生成与后处理</strong>：Prompt 组装、引用标注、拒答策略、日志与评估。</li>
+</ol>
+<p>一句话总结：<strong>数据质量决定上限，检索决定下限，生成只是在已有证据上做表达。</strong> 很多团队把 80% 精力花在换模型上，却忽略了文档解析和切块才是效果差距最大的地方。</p>
+<h2 id="三、切块策略：别让知识被切断"><a href="#三、切块策略：别让知识被切断" class="headerlink" title="三、切块策略：别让知识被切断"></a>三、切块策略：别让知识被切断</h2><p>切块（Chunking）是 RAG 里最容易被低估的环节。固定长度切块简单，但会把一个完整的定义、一段代码、一张表格拦腰截断。常见策略：</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>做法</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>固定长度</td>
+<td>按 token 数切分，保留重叠</td>
+<td>通用文本、快速原型</td>
+</tr>
+<tr>
+<td>递归字符切分</td>
+<td>按标题 → 段落 → 句子逐级切分</td>
+<td>文档结构清晰的资料</td>
+</tr>
+<tr>
+<td>结构感知</td>
+<td>按 Markdown 标题、HTML 标签、代码 AST</td>
+<td>技术文档、源码、API 手册</td>
+</tr>
+<tr>
+<td>语义切分</td>
+<td>相邻句子 embedding 相似度低处断开</td>
+<td>长文、无明显结构的资料</td>
+</tr>
+<tr>
+<td>父子块（Small-to-Big）</td>
+<td>子块检索，命中后返回父块上下文</td>
+<td>需要上下文完整性的问答</td>
+</tr>
+</tbody></table>
+<p>实践经验：</p>
+<ul>
+<li>块大小常见区间是 <strong>300～800 tokens</strong>，并保留 <strong>10%～20% 的重叠</strong>；</li>
+<li>每个块都带上<strong>标题路径、来源、时间、版本</strong>等元数据，方便过滤和引用；</li>
+<li>表格尽量整表保留并附带表头；代码按函数/类切分，并带上文件名与语言。</li>
+</ul>
+<h2 id="四、检索：向量不是万能的"><a href="#四、检索：向量不是万能的" class="headerlink" title="四、检索：向量不是万能的"></a>四、检索：向量不是万能的</h2><p>向量检索擅长语义相似，但对<strong>精确关键词</strong>（错误码、函数名、产品型号、数字）经常失灵。工程上更稳的做法是<strong>混合检索</strong>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 伪代码：混合检索 + 融合排序</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">hybrid_search</span>(<span class="params">query, top_k=<span class="number">8</span></span>):</span><br><span class="line">    dense_hits = vector_store.search(embed(query), top_k=top_k * <span class="number">2</span>)</span><br><span class="line">    sparse_hits = bm25_index.search(query, top_k=top_k * <span class="number">2</span>)</span><br><span class="line">    fused = rrf_fuse([dense_hits, sparse_hits])   <span class="comment"># Reciprocal Rank Fusion</span></span><br><span class="line">    <span class="keyword">return</span> rerank(query, fused)[:top_k]</span><br></pre></td></tr></table></figure>
+
+<p>其中 <strong>RRF</strong>（倒数排名融合）简单有效：只依赖排名而不依赖不同检索器的分数尺度，公式为 <code>score(d) = Σ 1 / (k + rank_i(d))</code>。</p>
+<p>如果业务带有权限与版本，还要在检索阶段加上<strong>元数据过滤</strong>，例如 <code>project = &quot;billing&quot;</code>、<code>visibility = &quot;internal&quot;</code>，避免把不该看的内容塞进上下文。</p>
+<h2 id="五、重排与上下文压缩"><a href="#五、重排与上下文压缩" class="headerlink" title="五、重排与上下文压缩"></a>五、重排与上下文压缩</h2><p>召回阶段追求「别漏」，重排阶段追求「排准」。常用组合是：</p>
+<ul>
+<li><strong>向量 / BM25 召回 Top 20～50</strong>；</li>
+<li><strong>Cross-Encoder 重排取 Top 5～8</strong>（把 query 和候选文档拼接后打分，精度高但更慢）；</li>
+<li><strong>去重与压缩</strong>：合并高度相似的片段，截断无关段落，减少 token 浪费。</li>
+</ul>
+<blockquote>
+<p>上下文不是越多越好。无关片段会稀释注意力，增加模型「被带偏」和产生幻觉的概率。</p>
+</blockquote>
+<h2 id="六、Prompt-组装与引用"><a href="#六、Prompt-组装与引用" class="headerlink" title="六、Prompt 组装与引用"></a>六、Prompt 组装与引用</h2><p>把检索结果按固定格式注入 Prompt，要求模型只根据给定资料回答，并给出引用编号：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">你是企业知识库助手。请仅根据下面的【参考资料】回答问题。</span><br><span class="line">如果资料不足以回答，请明确说明「资料中没有相关信息」，不要编造。</span><br><span class="line">回答时在句末标注来源编号，例如 [1][2]。</span><br><span class="line"></span><br><span class="line">【参考资料】</span><br><span class="line">[1] 来源：docs/payment.md | 更新时间：2026-12-01</span><br><span class="line">内容：...</span><br><span class="line"></span><br><span class="line">[2] 来源：docs/refund.md | 更新时间：2026-11-20</span><br><span class="line">内容：...</span><br><span class="line"></span><br><span class="line">【问题】退款多久到账？</span><br></pre></td></tr></table></figure>
+
+<p>这种格式让答案可溯源，也方便用户校验。</p>
+<h2 id="七、如何评估-RAG-效果"><a href="#七、如何评估-RAG-效果" class="headerlink" title="七、如何评估 RAG 效果"></a>七、如何评估 RAG 效果</h2><p>没有评估就没有优化。RAG 的评估可以拆成两层：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>指标</th>
+<th>关注的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>检索层</td>
+<td>Recall@K、MRR、命中率</td>
+<td>正确资料有没有被找出来</td>
+</tr>
+<tr>
+<td>生成层</td>
+<td>忠实度、答案相关性、引用准确率</td>
+<td>模型有没有忠实使用资料、有没有答非所问</td>
+</tr>
+</tbody></table>
+<p>实践建议：</p>
+<ul>
+<li>建立一套 <strong>50～200 条</strong>真实问题的评测集，覆盖常见问题、边界问题和「资料里没有」的问题；</li>
+<li>保留「无答案」样本，专门考察模型的拒答能力；</li>
+<li>每次改动切块策略或模型都跑一遍离线评测，再配合线上日志做回归。</li>
+</ul>
+<h2 id="八、常见坑与对策"><a href="#八、常见坑与对策" class="headerlink" title="八、常见坑与对策"></a>八、常见坑与对策</h2><ul>
+<li><strong>只换模型不改检索</strong>：检索召回错了，再强的模型也只能编。</li>
+<li><strong>忽视文档解析</strong>：PDF 双栏、页眉页脚、表格错位，是脏数据的最大来源。</li>
+<li><strong>块之间毫无上下文</strong>：使用父子块或为每个块补充标题路径。</li>
+<li><strong>没有版本与时效</strong>：给文档加更新时间，Prompt 中优先使用新资料。</li>
+<li><strong>不做拒答</strong>：资料不足时硬答，是 RAG 幻觉的主要来源。</li>
+</ul>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>RAG 并不是「把文档丢进向量库」这么简单，它是一套需要持续迭代的信息检索系统：理解你的数据、理解你的问题、理解模型如何使用上下文。把工程细节做扎实，RAG 才会从炫技的 Demo 变成真正可信的生产工具。</p>
+<blockquote>
+<p>检索决定模型能看到什么，约束决定模型能说出什么。</p>
+</blockquote>
+
+    </div>
+  </div>
+
+  <nav class="post-nav" aria-label="上下篇">
+    
+      <a class="post-nav-link prev" href="/2026/12/18/ai-agent-2026/">
+        <span class="nav-dir">← PREVIOUS LOG</span>
+        <span class="nav-title">AI Agent 的 2026：从对话框走向行动系统</span>
+      </a>
+    
+    
+      <a class="post-nav-link next" href="/2026/12/10/transformer-attention/">
+        <span class="nav-dir">NEXT LOG →</span>
+        <span class="nav-title">Transformer 与自注意力：让模型真正「看见」上下文</span>
+      </a>
+    
+  </nav>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote">江畔何人初见月，江月何年初照人。</p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/archives/">归档</a></li>
+        <li><a href="/categories/">分类</a></li>
+        <li><a href="/tags/">标签</a></li>
+        <li><a href="/about/">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lawliet Lee</span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>
+
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = {"terminalLines":["INITIALIZING MAGI SYSTEM ... OK","LOADING NEURAL WEIGHTS: 10.7B PARAMS ... OK","A.T. FIELD GENERATOR: DEPLOYED","SYNC RATIO 98.7% — WELCOME TO EVANGELION // AI","PATTERN: BLUE — ALL SYSTEMS NOMINAL"]};
+  </script>
+  
+<script src="/js/eva-ai.js"></script>
+
+</body>
+</html>

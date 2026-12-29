@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>分类 | EVANGELION</title>
+  <meta name="description" content="EVA × AI 观测站：记录大模型、Agent、RAG 与工程实践。">
+  <meta name="keywords" content="EVA, AI, 大模型, LLM, Agent, RAG, Transformer, 深度学习">
+  <meta name="author" content="Lawliet Lee">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="分类 | EVANGELION">
+  <meta property="og:description" content="EVA × AI 观测站：记录大模型、Agent、RAG 与工程实践。">
+  <meta property="og:site_name" content="EVANGELION">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="EVANGELION" href="/atom.xml">
+  
+<link rel="stylesheet" href="/css/eva-ai.css">
+
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+</head>
+<body class="page-default">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  
+  
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="EVANGELION 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">EVANGELION</span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/archives/">归档</a>
+      <a class="nav-link active" href="/categories/">分类</a>
+      <a class="nav-link" href="/tags/">标签</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>
+
+  <div class="site-shell">
+    <main class="site-main"><section class="collection-shell">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title"><span class="hash">//</span> CATEGORY MATRIX</h2>
+      <p class="section-sub">分类节点 · 5 个分组</p>
+    </div>
+    <div class="section-deco" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+  <div class="matrix-grid">
+    
+      <a class="matrix-card reveal" href="/categories/AI/">
+        <span class="matrix-key">CAT</span>
+        <span class="matrix-name">AI</span>
+        <span class="matrix-count">7 LOGS</span>
+        <span class="matrix-arrow" aria-hidden="true">→</span>
+      </a>
+    
+      <a class="matrix-card reveal" href="/categories/GO/">
+        <span class="matrix-key">CAT</span>
+        <span class="matrix-name">GO</span>
+        <span class="matrix-count">2 LOGS</span>
+        <span class="matrix-arrow" aria-hidden="true">→</span>
+      </a>
+    
+      <a class="matrix-card reveal" href="/categories/EVA/">
+        <span class="matrix-key">CAT</span>
+        <span class="matrix-name">EVA</span>
+        <span class="matrix-count">1 LOGS</span>
+        <span class="matrix-arrow" aria-hidden="true">→</span>
+      </a>
+    
+      <a class="matrix-card reveal" href="/categories/%E4%BD%9C%E4%B8%BA%E6%84%8F%E5%BF%97%E5%92%8C%E8%A1%A8%E8%B1%A1%E7%9A%84%E4%B8%96%E7%95%8C/">
+        <span class="matrix-key">CAT</span>
+        <span class="matrix-name">作为意志和表象的世界</span>
+        <span class="matrix-count">1 LOGS</span>
+        <span class="matrix-arrow" aria-hidden="true">→</span>
+      </a>
+    
+      <a class="matrix-card reveal" href="/categories/%E6%9D%82%E8%B0%88/">
+        <span class="matrix-key">CAT</span>
+        <span class="matrix-name">杂谈</span>
+        <span class="matrix-count">1 LOGS</span>
+        <span class="matrix-arrow" aria-hidden="true">→</span>
+      </a>
+    
+  </div>
+</section>
+</main>
+    <footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote">江畔何人初见月，江月何年初照人。</p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/archives/">归档</a></li>
+        <li><a href="/categories/">分类</a></li>
+        <li><a href="/tags/">标签</a></li>
+        <li><a href="/about/">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lawliet Lee</span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>
+
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = {"terminalLines":["INITIALIZING MAGI SYSTEM ... OK","LOADING NEURAL WEIGHTS: 10.7B PARAMS ... OK","A.T. FIELD GENERATOR: DEPLOYED","SYNC RATIO 98.7% — WELCOME TO EVANGELION // AI","PATTERN: BLUE — ALL SYSTEMS NOMINAL"]};
+  </script>
+  
+<script src="/js/eva-ai.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>提示词工程：写给模型的一封结构化需求邮件 | EVANGELION</title>
+  <meta name="description" content="把提示词当作给模型的需求文档：六要素框架、少样本示例、结构化输出与反模式清单。">
+  <meta name="keywords" content="EVA, AI, 大模型, LLM, Agent, RAG, Transformer, 深度学习">
+  <meta name="author" content="Lawliet Lee">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="提示词工程：写给模型的一封结构化需求邮件 | EVANGELION">
+  <meta property="og:description" content="把提示词当作给模型的需求文档：六要素框架、少样本示例、结构化输出与反模式清单。">
+  <meta property="og:site_name" content="EVANGELION">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="EVANGELION" href="/atom.xml">
+  
+<link rel="stylesheet" href="/css/eva-ai.css">
+
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+</head>
+<body class="page-post">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  
+  <div class="read-progress" aria-hidden="true"><div class="read-fill" id="read-fill"></div></div>
+  
+  
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="EVANGELION 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">EVANGELION</span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/archives/">归档</a>
+      <a class="nav-link" href="/categories/">分类</a>
+      <a class="nav-link" href="/tags/">标签</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>
+
+  <div class="site-shell">
+    <main class="site-main">
+<article class="post-shell">
+  <header class="post-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">HOME</a><span>/</span>
+      <a href="/archives/">LOG</a><span>/</span>
+      <span class="crumb-current">提示词工程：写给模型的一封结构化需求邮件</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot"></span> TRANSMISSION // 2026-12-21 20:10
+      <span class="chip chip-purple">ENCRYPTED LOG</span>
+    </div>
+    <h1 class="post-title" data-text="提示词工程：写给模型的一封结构化需求邮件">提示词工程：写给模型的一封结构化需求邮件</h1>
+    <div class="post-hud">
+      <div class="hud-cell"><span class="hud-key">DATE</span><span class="hud-val">2026.12.21</span></div>
+      <div class="hud-cell"><span class="hud-key">CHARS</span><span class="hud-val">1873</span></div>
+      <div class="hud-cell"><span class="hud-key">READ</span><span class="hud-val">~6 MIN</span></div>
+      <div class="hud-cell"><span class="hud-key">STATUS</span><span class="hud-val text-green">DECRYPTED</span></div>
+    </div>
+    
+    <div class="post-taxonomy">
+      <div class="tax-group">
+        <span class="tax-label">CAT</span>
+        <a class="cat-chip" href="/categories/AI/">AI</a>
+      </div>
+      <div class="tax-group">
+        <span class="tax-label">TAGS</span>
+        <a class="tag-chip" href="/tags/Prompt/"># Prompt</a><a class="tag-chip" href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D/"># 提示词</a><a class="tag-chip" href="/tags/%E5%8D%8F%E4%BD%9C/"># 协作</a>
+      </div>
+    </div>
+    
+  </header>
+
+  <div class="post-layout">
+    <aside class="post-aside" aria-hidden="true">
+      <div class="aside-sticky">
+        <div class="aside-label">AT FIELD</div>
+        <svg class="aside-hex" viewBox="0 0 120 120">
+          <polygon points="60,8 105,34 105,86 60,112 15,86 15,34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="60,28 86,43 86,77 60,92 34,77 34,43" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="60" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="52" stroke="currentColor" stroke-width="1"/>
+          <line x1="60" y1="68" x2="60" y2="100" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div class="aside-readout"><span>SYNC</span><b id="post-sync">0.0%</b></div>
+        <div class="aside-line"></div>
+        <div class="aside-meta">ENTRY<br><b>2026</b></div>
+      </div>
+    </aside>
+    <div class="post-content markdown-body" id="post-content">
+      <blockquote>
+<p>好的提示词不是咒语，而是一封清晰、克制、结构化的需求邮件。它告诉模型：你是谁、要解决什么问题、在什么约束下工作、最终交付成什么样。</p>
+</blockquote>
+<h2 id="一、为什么提示词值得认真写"><a href="#一、为什么提示词值得认真写" class="headerlink" title="一、为什么提示词值得认真写"></a>一、为什么提示词值得认真写</h2><p>同一个模型，面对模糊的指令会给出平庸而随机的答案，面对清晰的结构化需求则能输出稳定、可用的结果。提示词工程（Prompt Engineering）并不是玄学，它本质上是<strong>把人类的意图翻译成模型可执行的上下文</strong>。</p>
+<p>对比一下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">差：帮我优化一下这段代码。</span><br><span class="line"></span><br><span class="line">好：你是一名资深 Go 后端工程师。请审查下面这段 HTTP 处理函数：</span><br><span class="line">1. 指出并发安全与错误处理上的问题；</span><br><span class="line">2. 给出改写后的完整代码，保持函数签名不变；</span><br><span class="line">3. 用不超过 5 条的列表说明每处修改的理由。</span><br></pre></td></tr></table></figure>
+
+<p>差别不在于用了什么「魔法词」，而在于后者明确了<strong>角色、输入、任务、约束和输出格式</strong>。</p>
+<h2 id="二、六要素框架"><a href="#二、六要素框架" class="headerlink" title="二、六要素框架"></a>二、六要素框架</h2><p>写提示词时，可以对照下面六个要素检查：</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>回答的问题</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Role 角色</td>
+<td>模型应该以什么身份工作？</td>
+<td>资深安全工程师、技术编辑</td>
+</tr>
+<tr>
+<td>Task 任务</td>
+<td>具体要完成什么？</td>
+<td>找出竞态条件并给出补丁</td>
+</tr>
+<tr>
+<td>Context 背景</td>
+<td>有哪些已知信息和资料？</td>
+<td>接口文档、日志片段、业务规则</td>
+</tr>
+<tr>
+<td>Constraints 约束</td>
+<td>不能做什么、必须遵守什么？</td>
+<td>不引入新依赖、不超过 200 字</td>
+</tr>
+<tr>
+<td>Format 格式</td>
+<td>输出长什么样？</td>
+<td>Markdown 表格、JSON、分点列表</td>
+</tr>
+<tr>
+<td>Examples 示例</td>
+<td>有没有正例/反例可参考？</td>
+<td>一两个输入输出示例</td>
+</tr>
+</tbody></table>
+<p>不需要每次把六项全部写满，但<strong>任务、约束、格式</strong>这三项几乎总是值得明确。</p>
+<h2 id="三、少样本示例（Few-shot）"><a href="#三、少样本示例（Few-shot）" class="headerlink" title="三、少样本示例（Few-shot）"></a>三、少样本示例（Few-shot）</h2><p>当输出格式或风格很难用语言描述清楚时，给例子比讲规则更有效：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">请把下面的用户反馈分类为 [功能请求 / Bug 反馈 / 咨询 / 其他]。</span><br><span class="line">只输出分类标签，不要解释。</span><br><span class="line"></span><br><span class="line">示例：</span><br><span class="line">输入：能不能支持导出为 Excel？  -&gt; 功能请求</span><br><span class="line">输入：点了保存按钮之后页面一直转圈 -&gt; Bug 反馈</span><br><span class="line">输入：你们支持私有化部署吗？ -&gt; 咨询</span><br><span class="line"></span><br><span class="line">输入：&#123;&#123;user_feedback&#125;&#125;</span><br><span class="line">输出：</span><br></pre></td></tr></table></figure>
+
+<p>少样本示例的要点：</p>
+<ul>
+<li>示例要<strong>覆盖边界情况</strong>，包括模型容易混淆的类别；</li>
+<li>输入输出格式保持一致，示例数量通常 2～5 个即可；</li>
+<li>如果有反例，单独写「不要像这样」比混在正例里更清楚。</li>
+</ul>
+<h2 id="四、结构化输出"><a href="#四、结构化输出" class="headerlink" title="四、结构化输出"></a>四、结构化输出</h2><p>当提示词的结果要被程序消费时，明确 JSON Schema 或字段说明，并配上一两个例子：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;summary&quot;</span><span class="punctuation">:</span> <span class="string">&quot;一句话概括问题&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;severity&quot;</span><span class="punctuation">:</span> <span class="string">&quot;low | medium | high | critical&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;affected_files&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;src/api/user.go&quot;</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;steps_to_reproduce&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;步骤 1&quot;</span><span class="punctuation">,</span> <span class="string">&quot;步骤 2&quot;</span><span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>同时加上约束：「只输出 JSON，不要代码块以外的解释文字；无法确定的字段填 null，不要编造。」在工程实现上，还应叠加<strong>解析校验与失败重试</strong>，而不是假设模型永远听话。</p>
+<h2 id="五、让模型「想清楚」再回答"><a href="#五、让模型「想清楚」再回答" class="headerlink" title="五、让模型「想清楚」再回答"></a>五、让模型「想清楚」再回答</h2><p>对推理类任务，可以显式要求模型分步思考，或先列提纲再给结论：</p>
+<ul>
+<li><strong>分步推理</strong>：要求「先在 <code>&lt;thinking&gt;</code> 中分析，再给出最终答案」；</li>
+<li><strong>自洽性采样</strong>：同一问题采样多次，取一致性最高的答案；</li>
+<li><strong>正反论证</strong>：让模型先分别给出支持与反对的理由，再下判断；</li>
+<li><strong>自我检查</strong>：生成后追加一轮「检查是否有事实错误或遗漏约束」。</li>
+</ul>
+<p>注意：展示给用户的最终答案应保持简洁，冗长的思维过程未必需要暴露。</p>
+<h2 id="六、迭代与评测"><a href="#六、迭代与评测" class="headerlink" title="六、迭代与评测"></a>六、迭代与评测</h2><p>提示词不是一次写成的。推荐的工作流是：</p>
+<ol>
+<li>收集 20～50 条真实输入作为小型评测集；</li>
+<li>每次只改一个变量（加约束、改示例、换格式）；</li>
+<li>对比输出质量、稳定性和 token 成本；</li>
+<li>把最终版本纳入版本管理，并记录修改原因。</li>
+</ol>
+<blockquote>
+<p>可复现的提示词，才有资格谈优化。</p>
+</blockquote>
+<h2 id="七、常见反模式"><a href="#七、常见反模式" class="headerlink" title="七、常见反模式"></a>七、常见反模式</h2><ul>
+<li><strong>只写「请高质量完成」</strong>：没有定义什么叫高质量；</li>
+<li><strong>一次塞入十条互相冲突的要求</strong>：模型只能随机取舍；</li>
+<li><strong>把关键约束藏在长文中间</strong>：重要规则放在开头或结尾，并单独成段；</li>
+<li><strong>依赖否定式指令</strong>：告诉模型「要做什么」比只说「不要做什么」更有效；</li>
+<li><strong>从不给例子，却抱怨格式不稳定</strong>；</li>
+<li><strong>把模型当搜索引擎</strong>：需要事实性、时效性时，用 RAG 和工具补足，而不是硬背提示词。</li>
+</ul>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>提示词工程的核心，其实是<strong>结构化表达与清晰沟通</strong>。你对需求想得越清楚，写下的提示词就越短、越准、越稳定。把模型当作一位聪明但刚入职的协作者：给它目标、边界和验收标准，它往往能给你超出预期的结果。</p>
+<blockquote>
+<p>提示词的上限，是你对问题理解的深度。</p>
+</blockquote>
+
+    </div>
+  </div>
+
+  <nav class="post-nav" aria-label="上下篇">
+    
+      <a class="post-nav-link prev" href="/2026/12/24/local-llm/">
+        <span class="nav-dir">← PREVIOUS LOG</span>
+        <span class="nav-title">本地大模型部署：Ollama 与量化模型上手指南</span>
+      </a>
+    
+    
+      <a class="post-nav-link next" href="/2026/12/18/ai-agent-2026/">
+        <span class="nav-dir">NEXT LOG →</span>
+        <span class="nav-title">AI Agent 的 2026：从对话框走向行动系统</span>
+      </a>
+    
+  </nav>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote">江畔何人初见月，江月何年初照人。</p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/archives/">归档</a></li>
+        <li><a href="/categories/">分类</a></li>
+        <li><a href="/tags/">标签</a></li>
+        <li><a href="/about/">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lawliet Lee</span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>
+
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = {"terminalLines":["INITIALIZING MAGI SYSTEM ... OK","LOADING NEURAL WEIGHTS: 10.7B PARAMS ... OK","A.T. FIELD GENERATOR: DEPLOYED","SYNC RATIO 98.7% — WELCOME TO EVANGELION // AI","PATTERN: BLUE — ALL SYSTEMS NOMINAL"]};
+  </script>
+  
+<script src="/js/eva-ai.js"></script>
+
+</body>
+</html>

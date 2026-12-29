@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>多模态大模型：当 AI 同时看见、听见与表达 | EVANGELION</title>
+  <meta name="description" content="从视觉语言模型的融合方式、音频与视频理解，到统一生成模型，梳理多模态大模型的技术脉络与应用挑战。">
+  <meta name="keywords" content="EVA, AI, 大模型, LLM, Agent, RAG, Transformer, 深度学习">
+  <meta name="author" content="Lawliet Lee">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="多模态大模型：当 AI 同时看见、听见与表达 | EVANGELION">
+  <meta property="og:description" content="从视觉语言模型的融合方式、音频与视频理解，到统一生成模型，梳理多模态大模型的技术脉络与应用挑战。">
+  <meta property="og:site_name" content="EVANGELION">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="EVANGELION" href="/atom.xml">
+  
+<link rel="stylesheet" href="/css/eva-ai.css">
+
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+</head>
+<body class="page-post">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  
+  <div class="read-progress" aria-hidden="true"><div class="read-fill" id="read-fill"></div></div>
+  
+  
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="EVANGELION 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">EVANGELION</span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/archives/">归档</a>
+      <a class="nav-link" href="/categories/">分类</a>
+      <a class="nav-link" href="/tags/">标签</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>
+
+  <div class="site-shell">
+    <main class="site-main">
+<article class="post-shell">
+  <header class="post-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">HOME</a><span>/</span>
+      <a href="/archives/">LOG</a><span>/</span>
+      <span class="crumb-current">多模态大模型：当 AI 同时看见、听见与表达</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot"></span> TRANSMISSION // 2026-12-27 20:30
+      <span class="chip chip-purple">ENCRYPTED LOG</span>
+    </div>
+    <h1 class="post-title" data-text="多模态大模型：当 AI 同时看见、听见与表达">多模态大模型：当 AI 同时看见、听见与表达</h1>
+    <div class="post-hud">
+      <div class="hud-cell"><span class="hud-key">DATE</span><span class="hud-val">2026.12.27</span></div>
+      <div class="hud-cell"><span class="hud-key">CHARS</span><span class="hud-val">1987</span></div>
+      <div class="hud-cell"><span class="hud-key">READ</span><span class="hud-val">~6 MIN</span></div>
+      <div class="hud-cell"><span class="hud-key">STATUS</span><span class="hud-val text-green">DECRYPTED</span></div>
+    </div>
+    
+    <div class="post-taxonomy">
+      <div class="tax-group">
+        <span class="tax-label">CAT</span>
+        <a class="cat-chip" href="/categories/AI/">AI</a>
+      </div>
+      <div class="tax-group">
+        <span class="tax-label">TAGS</span>
+        <a class="tag-chip" href="/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/"># 多模态</a><a class="tag-chip" href="/tags/%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/"># 视觉语言模型</a><a class="tag-chip" href="/tags/%E8%AF%AD%E9%9F%B3/"># 语音</a>
+      </div>
+    </div>
+    
+  </header>
+
+  <div class="post-layout">
+    <aside class="post-aside" aria-hidden="true">
+      <div class="aside-sticky">
+        <div class="aside-label">AT FIELD</div>
+        <svg class="aside-hex" viewBox="0 0 120 120">
+          <polygon points="60,8 105,34 105,86 60,112 15,86 15,34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="60,28 86,43 86,77 60,92 34,77 34,43" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="60" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="52" stroke="currentColor" stroke-width="1"/>
+          <line x1="60" y1="68" x2="60" y2="100" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div class="aside-readout"><span>SYNC</span><b id="post-sync">0.0%</b></div>
+        <div class="aside-line"></div>
+        <div class="aside-meta">ENTRY<br><b>2026</b></div>
+      </div>
+    </aside>
+    <div class="post-content markdown-body" id="post-content">
+      <blockquote>
+<p>语言模型理解的是符号世界，但人类生活在由图像、声音、视频构成的感官世界里。多模态大模型要做的，是让 AI 真正「看见」「听见」，并在同一个语义空间中理解与表达它们。</p>
+</blockquote>
+<h2 id="一、从单模态到多模态"><a href="#一、从单模态到多模态" class="headerlink" title="一、从单模态到多模态"></a>一、从单模态到多模态</h2><p>早期的 AI 系统按模态分割：图像用 CNN，语音用 ASR，文本用 Transformer，各自为王。多模态大模型的出现打破了这种割裂，它通常遵循同一条主线：</p>
+<ol>
+<li>每个模态用各自的 <strong>Encoder</strong> 编码成向量序列；</li>
+<li>通过 <strong>对齐与投影层</strong> 把不同模态映射到语言模型的表示空间；</li>
+<li>由语言模型作为「中央调度器」，统一完成理解、推理与生成。</li>
+</ol>
+<p>这条路线之所以可行，是因为语言模型已经具备了强大的世界知识和推理能力，只要把视觉、语音信号「翻译」成它能读懂的 token，就能复用这套能力。</p>
+<h2 id="二、视觉语言模型的融合方式"><a href="#二、视觉语言模型的融合方式" class="headerlink" title="二、视觉语言模型的融合方式"></a>二、视觉语言模型的融合方式</h2><p>视觉语言模型（VLM）是当前最成熟的多模态方向，常见融合方式有三类：</p>
+<table>
+<thead>
+<tr>
+<th>融合方式</th>
+<th>做法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>早融合（Early Fusion）</td>
+<td>图像 patch 与文本 token 一进入模型就混合编码</td>
+<td>模态交互充分</td>
+<td>训练成本高、扩展难</td>
+</tr>
+<tr>
+<td>晚融合（Late Fusion）</td>
+<td>视觉模块单独编码，最后拼接给 LLM</td>
+<td>实现简单、便于复用</td>
+<td>交互浅，细粒度对齐弱</td>
+</tr>
+<tr>
+<td>投影对齐（Projector）</td>
+<td>ViT 编码图像，经 MLP/Q-Former 映射后接入 LLM</td>
+<td>平衡效果与成本，当前主流</td>
+<td>依赖高质量图文对齐数据</td>
+</tr>
+</tbody></table>
+<p>主流 VLM 的典型结构可以概括为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Image -&gt; Vision Encoder (ViT) -&gt; Vision Tokens -&gt; Projector --                                                               --&gt; LLM Decoder -&gt; Text / Actions</span><br><span class="line">Text Prompt -----------------------&gt; Text Tokens -------------/</span><br></pre></td></tr></table></figure>
+
+<p>其中 Projector 的设计（一层 MLP、两层 MLP、Q-Former 或动态分辨率池化）直接影响模型处理细节图、图表、文档截图的能力。</p>
+<h2 id="三、不只是「看图说话」"><a href="#三、不只是「看图说话」" class="headerlink" title="三、不只是「看图说话」"></a>三、不只是「看图说话」</h2><p>现代多模态模型的能力边界已经远远超出「描述图片」：</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>典型任务</th>
+<th>关键难点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>图像理解</td>
+<td>看图问答、OCR、图表解读</td>
+<td>高分辨率细节、小字与密集文本</td>
+</tr>
+<tr>
+<td>视觉推理</td>
+<td>几何题、流程图、界面元素定位</td>
+<td>空间关系与多步推理</td>
+</tr>
+<tr>
+<td>文档理解</td>
+<td>PDF 解析、表格抽取、版面还原</td>
+<td>版式多样、跨页关联</td>
+</tr>
+<tr>
+<td>视频理解</td>
+<td>事件定位、视频摘要、时序问答</td>
+<td>帧数爆炸、时间一致性</td>
+</tr>
+<tr>
+<td>语音交互</td>
+<td>语音识别、语音翻译、语音对话</td>
+<td>噪声、口音、端到端低延迟</td>
+</tr>
+<tr>
+<td>图像生成</td>
+<td>文生图、图生图、编辑</td>
+<td>提示词理解、细节与一致性</td>
+</tr>
+</tbody></table>
+<p>尤其是 <strong>GUI Agent / 屏幕理解</strong> 场景：模型读取截图，定位按钮、输入框并输出操作指令，让 AI 直接操作软件成为可能。这对分辨率保持与坐标定位精度提出了很高要求。</p>
+<h2 id="四、音频与视频的挑战"><a href="#四、音频与视频的挑战" class="headerlink" title="四、音频与视频的挑战"></a>四、音频与视频的挑战</h2><p><strong>音频</strong>方面，传统做法是 ASR 先把语音转成文本再交给语言模型，但这样会丢失语气、情绪、说话人、背景音等信息。端到端语音模型直接把音频编码成离散或连续 token，接入 LLM 统一处理，能实现更自然的实时语音对话。</p>
+<p><strong>视频</strong>方面，难点在于信息密度：</p>
+<ul>
+<li>一段 10 分钟、30fps 的视频有上万个帧，全部送进模型既不现实也无必要；</li>
+<li>需要关键帧采样、均匀采样与事件切分等策略做「视觉 token 压缩」；</li>
+<li>模型还需要理解动作的先后顺序、因果与时间跨度，而不仅是静态画面。</li>
+</ul>
+<h2 id="五、生成侧：扩散与统一-token"><a href="#五、生成侧：扩散与统一-token" class="headerlink" title="五、生成侧：扩散与统一 token"></a>五、生成侧：扩散与统一 token</h2><p>理解之外，多模态的另一半是生成：</p>
+<ul>
+<li><strong>图像/视频生成</strong>：扩散模型（Diffusion / Flow Matching）仍是图像与视频生成的主力，擅长高质量连续信号；</li>
+<li><strong>自回归生成</strong>：把图像、语音量化成离散 token，用统一的下一 token 预测范式生成多模态内容；</li>
+<li><strong>统一模型</strong>：同一个模型既能理解图文，也能生成图文与语音，代表多模态的长期方向。</li>
+</ul>
+<p>统一模型的好处是理解与生成共享表示，可以相互增强；难点在于不同模态对 token 化粒度、序列长度和训练目标的需求差异巨大。</p>
+<h2 id="六、落地场景"><a href="#六、落地场景" class="headerlink" title="六、落地场景"></a>六、落地场景</h2><ul>
+<li><strong>智能客服</strong>：用户上传截图或语音，模型自动理解问题并给出处理；</li>
+<li><strong>教育与办公</strong>：拍照解题、扫描件信息抽取、会议音视频摘要；</li>
+<li><strong>内容生产</strong>：配图生成、视频剪辑辅助、多语言字幕；</li>
+<li><strong>工业与医疗</strong>：质检图像分析、影像辅助诊断（需要严格的验证与合规）；</li>
+<li><strong>无障碍交互</strong>：为视障用户描述环境，为听障用户生成实时字幕。</li>
+</ul>
+<h2 id="七、仍然存在的挑战"><a href="#七、仍然存在的挑战" class="headerlink" title="七、仍然存在的挑战"></a>七、仍然存在的挑战</h2><ol>
+<li><strong>幻觉</strong>：模型可能「编造」图片里并不存在的细节，尤其是密集文字与小物体；</li>
+<li><strong>评测不统一</strong>：多模态基准更新快，实验室分数和真实场景表现常有落差；</li>
+<li><strong>成本与延迟</strong>：视觉 token 数量远多于文本，高分辨率与长视频推理开销巨大；</li>
+<li><strong>安全与隐私</strong>：图像中的身份信息、语音声纹、伪造内容检测都需要额外防护；</li>
+<li><strong>空间与因果理解</strong>：模型对物理世界的空间关系、计数与时序逻辑仍不如人类稳定。</li>
+</ol>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>多模态的意义，不只是给语言模型加上眼睛和耳朵，而是让 AI 的感知与表达更接近人类真实世界。随着编码器、token 压缩与统一生成架构不断成熟，未来的模型会越来越像一个能看、能听、能说、也能动手的通用助手。</p>
+<blockquote>
+<p>当模型能看见世界，它才真正开始理解世界。</p>
+</blockquote>
+
+    </div>
+  </div>
+
+  <nav class="post-nav" aria-label="上下篇">
+    
+      <a class="post-nav-link prev" href="/2026/12/29/at-field-alignment/">
+        <span class="nav-dir">← PREVIOUS LOG</span>
+        <span class="nav-title">AT Field 与 AI 对齐：EVA 教给我们的边界感</span>
+      </a>
+    
+    
+      <a class="post-nav-link next" href="/2026/12/24/local-llm/">
+        <span class="nav-dir">NEXT LOG →</span>
+        <span class="nav-title">本地大模型部署：Ollama 与量化模型上手指南</span>
+      </a>
+    
+  </nav>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote">江畔何人初见月，江月何年初照人。</p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/archives/">归档</a></li>
+        <li><a href="/categories/">分类</a></li>
+        <li><a href="/tags/">标签</a></li>
+        <li><a href="/about/">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lawliet Lee</span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>
+
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = {"terminalLines":["INITIALIZING MAGI SYSTEM ... OK","LOADING NEURAL WEIGHTS: 10.7B PARAMS ... OK","A.T. FIELD GENERATOR: DEPLOYED","SYNC RATIO 98.7% — WELCOME TO EVANGELION // AI","PATTERN: BLUE — ALL SYSTEMS NOMINAL"]};
+  </script>
+  
+<script src="/js/eva-ai.js"></script>
+
+</body>
+</html>

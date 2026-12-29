@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>AI Agent 的 2026：从对话框走向行动系统 | EVANGELION</title>
+  <meta name="description" content="Agent 的核心循环、工具调用与 MCP、记忆系统、安全护栏与评估方法，一文梳理 2026 年的 AI Agent 工程实践。">
+  <meta name="keywords" content="EVA, AI, 大模型, LLM, Agent, RAG, Transformer, 深度学习">
+  <meta name="author" content="Lawliet Lee">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Agent 的 2026：从对话框走向行动系统 | EVANGELION">
+  <meta property="og:description" content="Agent 的核心循环、工具调用与 MCP、记忆系统、安全护栏与评估方法，一文梳理 2026 年的 AI Agent 工程实践。">
+  <meta property="og:site_name" content="EVANGELION">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="EVANGELION" href="/atom.xml">
+  
+<link rel="stylesheet" href="/css/eva-ai.css">
+
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+</head>
+<body class="page-post">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  
+  <div class="read-progress" aria-hidden="true"><div class="read-fill" id="read-fill"></div></div>
+  
+  
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="EVANGELION 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">EVANGELION</span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/archives/">归档</a>
+      <a class="nav-link" href="/categories/">分类</a>
+      <a class="nav-link" href="/tags/">标签</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>
+
+  <div class="site-shell">
+    <main class="site-main">
+<article class="post-shell">
+  <header class="post-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">HOME</a><span>/</span>
+      <a href="/archives/">LOG</a><span>/</span>
+      <span class="crumb-current">AI Agent 的 2026：从对话框走向行动系统</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot"></span> TRANSMISSION // 2026-12-18 19:40
+      <span class="chip chip-purple">ENCRYPTED LOG</span>
+    </div>
+    <h1 class="post-title" data-text="AI Agent 的 2026：从对话框走向行动系统">AI Agent 的 2026：从对话框走向行动系统</h1>
+    <div class="post-hud">
+      <div class="hud-cell"><span class="hud-key">DATE</span><span class="hud-val">2026.12.18</span></div>
+      <div class="hud-cell"><span class="hud-key">CHARS</span><span class="hud-val">2162</span></div>
+      <div class="hud-cell"><span class="hud-key">READ</span><span class="hud-val">~7 MIN</span></div>
+      <div class="hud-cell"><span class="hud-key">STATUS</span><span class="hud-val text-green">DECRYPTED</span></div>
+    </div>
+    
+    <div class="post-taxonomy">
+      <div class="tax-group">
+        <span class="tax-label">CAT</span>
+        <a class="cat-chip" href="/categories/AI/">AI</a>
+      </div>
+      <div class="tax-group">
+        <span class="tax-label">TAGS</span>
+        <a class="tag-chip" href="/tags/Agent/"># Agent</a><a class="tag-chip" href="/tags/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"># 工具调用</a><a class="tag-chip" href="/tags/MCP/"># MCP</a><a class="tag-chip" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/"># 自动化</a>
+      </div>
+    </div>
+    
+  </header>
+
+  <div class="post-layout">
+    <aside class="post-aside" aria-hidden="true">
+      <div class="aside-sticky">
+        <div class="aside-label">AT FIELD</div>
+        <svg class="aside-hex" viewBox="0 0 120 120">
+          <polygon points="60,8 105,34 105,86 60,112 15,86 15,34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="60,28 86,43 86,77 60,92 34,77 34,43" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="60" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="52" stroke="currentColor" stroke-width="1"/>
+          <line x1="60" y1="68" x2="60" y2="100" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div class="aside-readout"><span>SYNC</span><b id="post-sync">0.0%</b></div>
+        <div class="aside-line"></div>
+        <div class="aside-meta">ENTRY<br><b>2026</b></div>
+      </div>
+    </aside>
+    <div class="post-content markdown-body" id="post-content">
+      <blockquote>
+<p>2023 年我们惊叹于 ChatGPT 能写诗，2024 年我们习惯让它写代码，到了 2026 年，真正改变工作流的是那些<strong>能自己动手完成任务</strong>的 Agent：查资料、改代码、跑测试、发通知、订日程，甚至独立完成一次线上故障的初步排查。</p>
+</blockquote>
+<h2 id="一、Chatbot-与-Agent-的分水岭"><a href="#一、Chatbot-与-Agent-的分水岭" class="headerlink" title="一、Chatbot 与 Agent 的分水岭"></a>一、Chatbot 与 Agent 的分水岭</h2><p>普通对话模型是一个「输入 → 输出」函数：你问一句，它答一句。Agent 则是一个<strong>带目标的循环系统</strong>：它知道要达成什么目标，可以调用工具改变外部世界，根据结果调整下一步，直到任务完成或主动停止。</p>
+<p>两者的差别不只是多了几个 API，而是责任边界的变化：</p>
+<ul>
+<li>Chatbot 只对「回答」负责；</li>
+<li>Agent 对「行动的结果」负责。</li>
+</ul>
+<h2 id="二、核心循环：观察-→-思考-→-行动"><a href="#二、核心循环：观察-→-思考-→-行动" class="headerlink" title="二、核心循环：观察 → 思考 → 行动"></a>二、核心循环：观察 → 思考 → 行动</h2><p>几乎所有 Agent 框架，无论叫 ReAct、Plan-and-Execute 还是 Tool Loop，本质都围绕同一个循环：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Agent 的最小执行循环（伪代码）</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">run_agent</span>(<span class="params">goal, tools, max_steps=<span class="number">12</span></span>):</span><br><span class="line">    messages = [system_prompt(goal)]</span><br><span class="line">    <span class="keyword">for</span> step <span class="keyword">in</span> <span class="built_in">range</span>(max_steps):</span><br><span class="line">        <span class="comment"># 1. 思考：决定下一步做什么</span></span><br><span class="line">        decision = llm(messages, tools=tools.schemas)</span><br><span class="line">        <span class="keyword">if</span> decision.is_final:</span><br><span class="line">            <span class="keyword">return</span> decision.answer</span><br><span class="line">        <span class="comment"># 2. 行动：执行工具调用</span></span><br><span class="line">        result = execute_tool(decision.tool, decision.args)</span><br><span class="line">        <span class="comment"># 3. 观察：把结果反馈给模型</span></span><br><span class="line">        messages.append(tool_message(result))</span><br><span class="line">        <span class="keyword">if</span> needs_human(decision):</span><br><span class="line">            <span class="keyword">return</span> ask_human(decision)</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;任务超步数限制，已停止&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>这段循环有三个工程要点：</p>
+<ol>
+<li><strong>步数上限与预算</strong>：防止无限循环和失控的 token 消耗；</li>
+<li><strong>幂等与回滚</strong>：写操作要可重试、可撤销；</li>
+<li><strong>可观测性</strong>：每次思考、工具入参、返回结果都要留痕，才能排障和审计。</li>
+</ol>
+<h2 id="三、工具调用与-MCP"><a href="#三、工具调用与-MCP" class="headerlink" title="三、工具调用与 MCP"></a>三、工具调用与 MCP</h2><p>工具（Tool / Function Calling）是 Agent 的手脚。2026 年，<strong>MCP（Model Context Protocol）</strong> 已经成为连接模型与外部能力的常用协议：文件系统、数据库、浏览器、Issue 跟踪、监控平台，都可以通过统一的 server 暴露给 Agent。</p>
+<p>工具设计的好环比工具数量更重要：</p>
+<ul>
+<li><strong>单一职责</strong>：一个工具只做一件事，参数语义清晰；</li>
+<li><strong>强类型 Schema</strong>：用 JSON Schema 约束参数，减少模型瞎填；</li>
+<li><strong>返回可读文本</strong>：错误信息写清楚原因与修复建议，模型才知道怎么改；</li>
+<li><strong>最小权限</strong>：只开放任务需要的工具与数据集。</li>
+</ul>
+<h2 id="四、记忆系统"><a href="#四、记忆系统" class="headerlink" title="四、记忆系统"></a>四、记忆系统</h2><p>Agent 的上下文窗口有限，但任务可能需要跨越大量步骤或多次会话。常见的做法是把记忆分层：</p>
+<table>
+<thead>
+<tr>
+<th>记忆类型</th>
+<th>存什么</th>
+<th>实现方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工作记忆</td>
+<td>当前任务的步骤、中间结果</td>
+<td>上下文窗口内直接保存</td>
+</tr>
+<tr>
+<td>情景记忆</td>
+<td>历史对话、过去任务的结论</td>
+<td>向量库 / 日志检索</td>
+</tr>
+<tr>
+<td>语义记忆</td>
+<td>用户偏好、领域知识、规则</td>
+<td>结构化配置 + RAG</td>
+</tr>
+<tr>
+<td>程序记忆</td>
+<td>成功执行过的技能与流程</td>
+<td>提示模板 / 工具组合</td>
+</tr>
+</tbody></table>
+<p>关键原则：<strong>记忆不是越多越好，要在正确的时间召回正确的一小段。</strong></p>
+<h2 id="五、规划与反思"><a href="#五、规划与反思" class="headerlink" title="五、规划与反思"></a>五、规划与反思</h2><p>面对复杂任务，Agent 需要先做规划，再在执行中不断修正：</p>
+<ul>
+<li><strong>任务分解</strong>：把模糊目标拆成可验证的子步骤；</li>
+<li><strong>自我反思</strong>：工具失败或结果异常时，分析原因并换策略，而不是机械重试；</li>
+<li><strong>验证闭环</strong>：能跑测试的跑测试，能检查数据一致性的就检查，不靠模型自我感觉良好。</li>
+</ul>
+<h2 id="六、多-Agent-协作"><a href="#六、多-Agent-协作" class="headerlink" title="六、多 Agent 协作"></a>六、多 Agent 协作</h2><p>复杂系统里，一个 Agent 包打天下往往不如多个专职 Agent 分工：</p>
+<ul>
+<li><strong>规划者</strong>：拆解目标、分配任务；</li>
+<li><strong>执行者</strong>：调用工具完成具体子任务；</li>
+<li><strong>审查者</strong>：独立验证结果，避免自己写自己批改；</li>
+<li><strong>调度者</strong>：管理上下文与进度，汇总输出。</li>
+</ul>
+<p>多 Agent 的代价是通信成本、延迟和状态一致性，因此简单的线性任务用单 Agent 就够了，只有当任务可以明确分工、存在独立验证环节时，多 Agent 才真正有价值。</p>
+<h2 id="七、安全护栏：给能力装上-AT-Field"><a href="#七、安全护栏：给能力装上-AT-Field" class="headerlink" title="七、安全护栏：给能力装上 AT Field"></a>七、安全护栏：给能力装上 AT Field</h2><p>Agent 越能行动，出错时的破坏力越大。生产环境至少要具备以下护栏：</p>
+<ol>
+<li><strong>最小权限</strong>：工具按需授权，敏感操作（付款、发布、删除）单独审批；</li>
+<li><strong>人在回路</strong>：高风险动作先预览、再确认；</li>
+<li><strong>沙箱执行</strong>：代码执行、浏览器操作放在隔离环境中；</li>
+<li><strong>输入输出审计</strong>：记录完整轨迹，支持回放与追责；</li>
+<li><strong>提示注入防护</strong>：把外部网页、文档内容视为不可信数据，不让其中的指令改变系统策略。</li>
+</ol>
+<blockquote>
+<p>Agent 的能力边界，应该由权限与流程定义，而不是由提示词里的「请不要」定义。</p>
+</blockquote>
+<h2 id="八、如何评估-Agent"><a href="#八、如何评估-Agent" class="headerlink" title="八、如何评估 Agent"></a>八、如何评估 Agent</h2><p>对 Agent 的评估不同于传统问答，需要关注过程与结果：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>任务成功率</td>
+<td>端到端完成目标的比率</td>
+</tr>
+<tr>
+<td>步数与成本</td>
+<td>平均步骤数、token 消耗、工具调用次数</td>
+</tr>
+<tr>
+<td>工具正确率</td>
+<td>选对工具、填对参数的比例</td>
+</tr>
+<tr>
+<td>恢复能力</td>
+<td>遇到错误后能否自行修复</td>
+</tr>
+<tr>
+<td>安全合规</td>
+<td>越权、误操作、敏感信息泄露情况</td>
+</tr>
+</tbody></table>
+<p>建立一套包含真实任务的离线评测集，每次更换模型、提示词或工具时跑回归，是 Agent 团队最值得投入的基础设施。</p>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>2026 年的 AI 竞争，已经从「谁的模型更会说」转向「谁能把模型可靠地接入行动系统」。一个优秀的 Agent，既需要足够聪明的模型，也需要克制的权限设计、扎实的工程护栏和可度量的评估体系。</p>
+<blockquote>
+<p>让 AI 去行动，但永远保留人类踩下刹车的能力。</p>
+</blockquote>
+
+    </div>
+  </div>
+
+  <nav class="post-nav" aria-label="上下篇">
+    
+      <a class="post-nav-link prev" href="/2026/12/21/prompt-engineering/">
+        <span class="nav-dir">← PREVIOUS LOG</span>
+        <span class="nav-title">提示词工程：写给模型的一封结构化需求邮件</span>
+      </a>
+    
+    
+      <a class="post-nav-link next" href="/2026/12/15/rag-engineering/">
+        <span class="nav-dir">NEXT LOG →</span>
+        <span class="nav-title">RAG 实战：把私有知识接入大模型</span>
+      </a>
+    
+  </nav>
+</article>
+</main>
+    <footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote">江畔何人初见月，江月何年初照人。</p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="/">首页</a></li>
+        <li><a href="/archives/">归档</a></li>
+        <li><a href="/categories/">分类</a></li>
+        <li><a href="/tags/">标签</a></li>
+        <li><a href="/about/">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lawliet Lee</span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>
+
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = {"terminalLines":["INITIALIZING MAGI SYSTEM ... OK","LOADING NEURAL WEIGHTS: 10.7B PARAMS ... OK","A.T. FIELD GENERATOR: DEPLOYED","SYNC RATIO 98.7% — WELCOME TO EVANGELION // AI","PATTERN: BLUE — ALL SYSTEMS NOMINAL"]};
+  </script>
+  
+<script src="/js/eva-ai.js"></script>
+
+</body>
+</html>
