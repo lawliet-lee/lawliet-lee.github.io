@@ -1,0 +1,31 @@
+<%
+  var raw = (post.excerpt && post.excerpt.length) ? post.excerpt : (post.content || '');
+  var plain = strip_html(raw).replace(/\s+/g, ' ').trim();
+  var summary = plain.length > 130 ? plain.slice(0, 130) + ' …' : plain;
+  var cats = [];
+  if (post.categories) post.categories.each(function(c){ cats.push(c); });
+  var tags = [];
+  if (post.tags) post.tags.each(function(t){ tags.push(t); });
+  var pad = (typeof idx === 'number') ? (idx < 10 ? '0' + idx : '' + idx) : '--';
+%>
+<article class="log-card reveal">
+  <div class="log-rail" aria-hidden="true">
+    <span class="log-no"><%= pad %></span>
+    <span class="log-stripe"></span>
+  </div>
+  <div class="log-main">
+    <div class="log-meta">
+      <time datetime="<%= post.date.toISOString() %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+      <span class="meta-sep">//</span>
+      <% if (cats.length) { cats.forEach(function(c, i){ %><a class="log-cat" href="<%- url_for(c.path) %>"><%= c.name %></a><% if (i < cats.length - 1) { %> · <% } %><% }); } else { %><span class="log-cat">UNFILED</span><% } %>
+    </div>
+    <h2 class="log-title"><a href="<%- url_for(post.path) %>"><%= post.title || '(无标题)' %></a></h2>
+    <% if (summary) { %><p class="log-excerpt"><%= summary %></p><% } %>
+    <div class="log-foot">
+      <div class="log-tags">
+        <% tags.forEach(function(t){ %><a class="tag-chip" href="<%- url_for(t.path) %>"># <%= t.name %></a><% }); %>
+      </div>
+      <a class="log-more" href="<%- url_for(post.path) %>">READ // 查看全文 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</article>

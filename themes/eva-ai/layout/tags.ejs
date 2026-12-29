@@ -1,0 +1,19 @@
+<section class="collection-shell">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title"><span class="hash">//</span> TAG INDEX</h2>
+      <p class="section-sub">标签索引 · <%= site.tags.length %> 个标签</p>
+    </div>
+    <div class="section-deco" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+  <div class="matrix-grid">
+    <% var tags = []; site.tags.each(function(t){ tags.push(t); }); tags.sort(function(a, b){ return b.length - a.length; }); tags.forEach(function(t){ %>
+      <a class="matrix-card reveal" href="<%- url_for(t.path) %>">
+        <span class="matrix-key">TAG</span>
+        <span class="matrix-name"># <%= t.name %></span>
+        <span class="matrix-count"><%= t.length %> LOGS</span>
+        <span class="matrix-arrow" aria-hidden="true">→</span>
+      </a>
+    <% }); %>
+  </div>
+</section>

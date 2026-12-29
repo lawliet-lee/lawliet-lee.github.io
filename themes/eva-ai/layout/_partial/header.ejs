@@ -1,0 +1,43 @@
+<%
+  var curPath = (page.path || '').replace(/index\.html$/, '');
+  var active = {
+    home: is_home(),
+    archives: curPath.indexOf('archives') === 0,
+    categories: curPath.indexOf('categories') === 0,
+    tags: curPath.indexOf('tags') === 0,
+    about: curPath.indexOf('about') === 0
+  };
+%>
+<header class="site-header" id="site-header">
+  <div class="hazard-line" aria-hidden="true"></div>
+  <div class="header-inner">
+    <a class="brand" href="<%- url_for('/') %>" aria-label="<%= config.title %> 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="24,12 35,18.5 35,29.5 24,36 13,29.5 13,18.5" fill="currentColor" opacity=".18"/>
+        <path d="M24 12v24M13 18.5 24 24l11-5.5M13 29.5 24 24l11 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title"><%= config.title %></span>
+        <span class="brand-sub">MAGI // AI LOG TERMINAL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link<%= active.home ? ' active' : '' %>" href="<%- url_for('/') %>">首页</a>
+      <a class="nav-link<%= active.archives ? ' active' : '' %>" href="<%- url_for('/archives/') %>">归档</a>
+      <a class="nav-link<%= active.categories ? ' active' : '' %>" href="<%- url_for('/categories/') %>">分类</a>
+      <a class="nav-link<%= active.tags ? ' active' : '' %>" href="<%- url_for('/tags/') %>">标签</a>
+      <a class="nav-link<%= active.about ? ' active' : '' %>" href="<%- url_for('/about/') %>">关于</a>
+    </nav>
+    <div class="header-hud" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span class="hud-text">MAGI <b>ONLINE</b></span>
+      <span class="hud-sync" id="sync-value">SYNC 00%</span>
+    </div>
+  </div>
+  <div class="sync-rail" aria-hidden="true"><div class="sync-fill" id="sync-fill"></div></div>
+</header>

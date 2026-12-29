@@ -1,0 +1,43 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <%
+    var pageTitle = page.title;
+    if (is_archive() && !is_category() && !is_tag()) {
+      pageTitle = '归档';
+      if (is_year()) pageTitle += ' ' + page.year;
+    } else if (is_category()) {
+      pageTitle = '分类 · ' + page.category;
+    } else if (is_tag()) {
+      pageTitle = '标签 · ' + page.tag;
+    }
+    var fullTitle;
+    if (is_home()) {
+      fullTitle = (config.title || 'Hexo') + ' // EVA × AI 观测站';
+    } else if (!pageTitle || pageTitle === config.title) {
+      fullTitle = config.title || 'Hexo';
+    } else {
+      fullTitle = pageTitle + ' | ' + config.title;
+    }
+    var desc = config.description || '';
+    if (page.description) {
+      desc = String(page.description);
+    } else if (page.excerpt) {
+      var d = strip_html(page.excerpt).replace(/\s+/g, ' ').trim();
+      if (d) desc = d.slice(0, 140);
+    }
+  %>
+  <title><%= fullTitle %></title>
+  <meta name="description" content="<%= desc %>">
+  <% if (config.keywords) { %><meta name="keywords" content="<%= config.keywords %>"><% } %>
+  <meta name="author" content="<%= config.author || '' %>">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>">
+  <meta property="og:title" content="<%= fullTitle %>">
+  <meta property="og:description" content="<%= desc %>">
+  <meta property="og:site_name" content="<%= config.title %>">
+  <link rel="icon" type="image/svg+xml" href="<%- url_for('/favicon.svg') %>">
+  <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- url_for('/atom.xml') %>">
+  <%- css('css/eva-ai.css') %>
+</head>

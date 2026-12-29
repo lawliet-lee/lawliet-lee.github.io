@@ -1,0 +1,32 @@
+<footer class="site-footer">
+  <div class="footer-hazard" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">NERV<span>//</span>AI</div>
+      <p class="footer-quote"><%= config.subtitle || '' %></p>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// NAVIGATION</h3>
+      <ul class="footer-links">
+        <li><a href="<%- url_for('/') %>">首页</a></li>
+        <li><a href="<%- url_for('/archives/') %>">归档</a></li>
+        <li><a href="<%- url_for('/categories/') %>">分类</a></li>
+        <li><a href="<%- url_for('/tags/') %>">标签</a></li>
+        <li><a href="<%- url_for('/about/') %>">关于</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-heading">// SYSTEM</h3>
+      <ul class="footer-status">
+        <li><span class="pulse-dot small"></span> MAGI SYSTEM v3.0</li>
+        <li><span class="dot-green">●</span> AT FIELD: DEPLOYED</li>
+        <li><span class="dot-purple">●</span> LCL PRESSURE: NOMINAL</li>
+        <li><span class="dot-orange">●</span> PATTERN: <span class="text-orange">BLUE</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <%= new Date().getFullYear() %> <%= config.author || config.title %></span>
+    <span class="footer-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener">HEXO</a> · THEME EVA×AI</span>
+  </div>
+</footer>

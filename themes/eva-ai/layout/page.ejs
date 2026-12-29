@@ -1,0 +1,13 @@
+<article class="post-shell page-shell">
+  <header class="post-hero compact reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="<%- url_for('/') %>">HOME</a><span>/</span>
+      <span class="crumb-current"><%= page.title || 'PAGE' %></span>
+    </nav>
+    <div class="post-kicker"><span class="pulse-dot"></span> NERV // PAGE TERMINAL</div>
+    <h1 class="post-title" data-text="<%= page.title || 'PAGE' %>"><%= page.title || 'PAGE' %></h1>
+  </header>
+  <div class="page-content markdown-body">
+    <%- page.content %>
+  </div>
+</article>

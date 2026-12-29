@@ -1,0 +1,39 @@
+<section class="archive-shell">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title"><span class="hash">//</span> ARCHIVE LOG</h2>
+      <p class="section-sub">全部记录 · <%= site.posts.length %> 条观测档案</p>
+    </div>
+    <div class="section-deco" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+  <div class="archive-timeline">
+    <% var curYear = null; %>
+    <% page.posts.each(function(post){ %>
+      <% var y = date(post.date, 'YYYY'); %>
+      <% if (y !== curYear) { %>
+        <% if (curYear !== null) { %>
+          </ul>
+        </section>
+        <% } %>
+        <% curYear = y; %>
+        <section class="archive-year">
+          <h3 class="year-label"><span class="year-mark"><%= y %></span><span class="year-line"></span><span class="year-tag">YEAR GROUP</span></h3>
+          <ul class="archive-list">
+      <% } %>
+      <% var tags = []; if (post.tags) post.tags.each(function(t){ tags.push(t); }); %>
+        <li class="archive-item reveal">
+          <span class="arc-date"><%= date(post.date, 'MM.DD') %></span>
+          <a class="arc-title" href="<%- url_for(post.path) %>"><%= post.title || '(无标题)' %></a>
+          <span class="arc-tags"><% tags.slice(0, 3).forEach(function(t){ %><span class="arc-tag">#<%= t.name %></span><% }); %></span>
+        </li>
+      <% }); %>
+      <% if (curYear !== null) { %>
+          </ul>
+        </section>
+      <% } %>
+  </div>
+  <% if (!page.posts || !page.posts.length) { %>
+  <div class="empty-state">NO ARCHIVE RECORD</div>
+  <% } %>
+  <%- partial('_partial/pagination') %>
+</section>

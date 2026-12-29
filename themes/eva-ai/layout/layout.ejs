@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+  <%- partial('_partial/head') %>
+</head>
+<body class="<%= is_home() ? 'page-home' : (is_post() ? 'page-post' : 'page-default') %>">
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="neural-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+  </div>
+  <% if (is_post()) { %>
+  <div class="read-progress" aria-hidden="true"><div class="read-fill" id="read-fill"></div></div>
+  <% } %>
+  <%- partial('_partial/header') %>
+  <div class="site-shell">
+    <main class="site-main"><%- body %></main>
+    <%- partial('_partial/footer') %>
+  </div>
+  <div class="sys-readout" id="eva-readout" aria-hidden="true">SYS://ONLINE · SCROLL 000%</div>
+  <button class="to-top" id="eva-to-top" type="button" aria-label="回到顶部" title="RETURN TO SURFACE">
+    <span aria-hidden="true">↑</span><small>TOP</small>
+  </button>
+  <script>
+    window.EVA_THEME = <%- JSON.stringify({
+      terminalLines: (theme.terminal_lines && theme.terminal_lines.length)
+        ? theme.terminal_lines
+        : ['INITIALIZING MAGI SYSTEM ... OK']
+    }) %>;
+  </script>
+  <%- js('js/eva-ai.js') %>
+</body>
+</html>

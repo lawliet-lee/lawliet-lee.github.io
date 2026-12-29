@@ -1,0 +1,81 @@
+<% if (!page.current || page.current === 1) { %>
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        <span>PROJECT E // NEURAL INTERFACE</span>
+        <span class="chip chip-orange">PATTERN: BLUE</span>
+      </div>
+      <h1 class="hero-title" data-text="<%= config.title %>"><%= config.title %></h1>
+      <p class="hero-sub"><%= config.subtitle || '' %></p>
+      <div class="terminal" aria-label="MAGI 终端">
+        <div class="terminal-head">
+          <span class="t-dots" aria-hidden="true">● ● ●</span>
+          <span>MAGI-01 // KNOWLEDGE TERMINAL</span>
+          <span>tty0</span>
+        </div>
+        <div class="terminal-body">
+          <span class="t-prompt">root@nerv:~$</span>
+          <span class="t-text" id="terminal-typing"></span><span class="t-caret" aria-hidden="true">▌</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="<%- url_for('/archives/') %>">进入档案库 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="<%- url_for('/tags/') %>">检索标签</a>
+      </div>
+    </div>
+    <aside class="hero-panel">
+      <div class="magi-panel">
+        <div class="panel-head">
+          <span>MAGI SYSTEM</span>
+          <span class="text-green"><span class="pulse-dot small"></span> SYNC 98.7%</span>
+        </div>
+        <ul class="magi-list">
+          <li><span class="magi-id">MAGI-01</span><span class="magi-name">知识库</span><span class="magi-val"><%= site.posts.length %> LOGS</span></li>
+          <li><span class="magi-id">MAGI-02</span><span class="magi-name">神经网络</span><span class="magi-val"><%= site.tags.length %> TAGS</span></li>
+          <li><span class="magi-id">MAGI-03</span><span class="magi-name">分类节点</span><span class="magi-val"><%= site.categories.length %> NODES</span></li>
+          <li><span class="magi-id">NODE-04</span><span class="magi-name">运行状态</span><span class="magi-val text-green">STABLE</span></li>
+        </ul>
+        <div class="at-field" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="86" class="at-ring ring-1"/>
+            <circle cx="100" cy="100" r="68" class="at-ring ring-2"/>
+            <polygon points="100,18 171,59 171,141 100,182 29,141 29,59" class="at-hex"/>
+            <polygon points="100,48 145,74 145,126 100,152 55,126 55,74" class="at-hex inner"/>
+            <circle cx="100" cy="100" r="20" class="at-core"/>
+            <line x1="100" y1="14" x2="100" y2="52" class="at-tick"/>
+            <line x1="100" y1="148" x2="100" y2="186" class="at-tick"/>
+            <line x1="29" y1="59" x2="8" y2="46" class="at-tick"/>
+            <line x1="171" y1="141" x2="192" y2="154" class="at-tick"/>
+          </svg>
+          <span class="at-label">A.T. FIELD</span>
+        </div>
+        <div class="panel-foot">
+          <span>LCL PRESSURE 0.98</span>
+          <span>NODE <span id="hero-clock">--:--:--</span></span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+<% } %>
+
+<section class="log-section">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title"><span class="hash">//</span> LATEST TRANSMISSIONS</h2>
+      <p class="section-sub">最近文章 · 共 <%= site.posts.length %> 条观测记录</p>
+    </div>
+    <div class="section-deco" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+  <div class="log-list">
+    <% var base = ((page.current || 1) - 1) * (config.per_page || 10); var n = 0; page.posts.each(function(post){ %>
+      <%- partial('_partial/post-card', { post: post, idx: base + n + 1 }) %>
+    <% n++; }); %>
+  </div>
+  <% if (!page.posts || !page.posts.length) { %>
+  <div class="empty-state">NO TRANSMISSION FOUND</div>
+  <% } %>
+  <%- partial('_partial/pagination') %>
+</section>

@@ -1,0 +1,19 @@
+<section class="collection-shell">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title"><span class="hash">//</span> CATEGORY MATRIX</h2>
+      <p class="section-sub">分类节点 · <%= site.categories.length %> 个分组</p>
+    </div>
+    <div class="section-deco" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+  <div class="matrix-grid">
+    <% var cats = []; site.categories.each(function(c){ cats.push(c); }); cats.sort(function(a, b){ return b.length - a.length; }); cats.forEach(function(c){ %>
+      <a class="matrix-card reveal" href="<%- url_for(c.path) %>">
+        <span class="matrix-key">CAT</span>
+        <span class="matrix-name"><%= c.name %></span>
+        <span class="matrix-count"><%= c.length %> LOGS</span>
+        <span class="matrix-arrow" aria-hidden="true">→</span>
+      </a>
+    <% }); %>
+  </div>
+</section>

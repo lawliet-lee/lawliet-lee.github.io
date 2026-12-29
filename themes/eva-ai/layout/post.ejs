@@ -1,0 +1,82 @@
+<%
+  var post = page;
+  var plain = strip_html(post.content || '').replace(/\s+/g, '');
+  var charCount = plain.length;
+  var minutes = Math.max(1, Math.ceil(charCount / 350));
+  var cats = [];
+  if (post.categories) post.categories.each(function(c){ cats.push(c); });
+  var tags = [];
+  if (post.tags) post.tags.each(function(t){ tags.push(t); });
+%>
+<article class="post-shell">
+  <header class="post-hero reveal">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="<%- url_for('/') %>">HOME</a><span>/</span>
+      <a href="<%- url_for('/archives/') %>">LOG</a><span>/</span>
+      <span class="crumb-current"><%= post.title || 'ENTRY' %></span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pulse-dot"></span> TRANSMISSION // <%= date(post.date, 'YYYY-MM-DD HH:mm') %>
+      <span class="chip chip-purple">ENCRYPTED LOG</span>
+    </div>
+    <h1 class="post-title" data-text="<%= post.title %>"><%= post.title %></h1>
+    <div class="post-hud">
+      <div class="hud-cell"><span class="hud-key">DATE</span><span class="hud-val"><%= date(post.date, 'YYYY.MM.DD') %></span></div>
+      <div class="hud-cell"><span class="hud-key">CHARS</span><span class="hud-val"><%= charCount %></span></div>
+      <div class="hud-cell"><span class="hud-key">READ</span><span class="hud-val">~<%= minutes %> MIN</span></div>
+      <div class="hud-cell"><span class="hud-key">STATUS</span><span class="hud-val text-green">DECRYPTED</span></div>
+    </div>
+    <% if (cats.length || tags.length) { %>
+    <div class="post-taxonomy">
+      <div class="tax-group">
+        <span class="tax-label">CAT</span>
+        <% cats.forEach(function(c){ %><a class="cat-chip" href="<%- url_for(c.path) %>"><%= c.name %></a><% }); %>
+      </div>
+      <div class="tax-group">
+        <span class="tax-label">TAGS</span>
+        <% tags.forEach(function(t){ %><a class="tag-chip" href="<%- url_for(t.path) %>"># <%= t.name %></a><% }); %>
+      </div>
+    </div>
+    <% } %>
+  </header>
+
+  <div class="post-layout">
+    <aside class="post-aside" aria-hidden="true">
+      <div class="aside-sticky">
+        <div class="aside-label">AT FIELD</div>
+        <svg class="aside-hex" viewBox="0 0 120 120">
+          <polygon points="60,8 105,34 105,86 60,112 15,86 15,34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="60,28 86,43 86,77 60,92 34,77 34,43" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="60" cy="60" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="52" stroke="currentColor" stroke-width="1"/>
+          <line x1="60" y1="68" x2="60" y2="100" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div class="aside-readout"><span>SYNC</span><b id="post-sync">0.0%</b></div>
+        <div class="aside-line"></div>
+        <div class="aside-meta">ENTRY<br><b><%= date(post.date, 'YYYY') %></b></div>
+      </div>
+    </aside>
+    <div class="post-content markdown-body" id="post-content">
+      <%- post.content %>
+    </div>
+  </div>
+
+  <nav class="post-nav" aria-label="上下篇">
+    <% if (page.prev) { %>
+      <a class="post-nav-link prev" href="<%- url_for(page.prev.path) %>">
+        <span class="nav-dir">← PREVIOUS LOG</span>
+        <span class="nav-title"><%= page.prev.title %></span>
+      </a>
+    <% } else { %>
+      <span class="post-nav-link disabled"><span class="nav-dir">← PREVIOUS LOG</span><span class="nav-title">// NO SIGNAL</span></span>
+    <% } %>
+    <% if (page.next) { %>
+      <a class="post-nav-link next" href="<%- url_for(page.next.path) %>">
+        <span class="nav-dir">NEXT LOG →</span>
+        <span class="nav-title"><%= page.next.title %></span>
+      </a>
+    <% } else { %>
+      <span class="post-nav-link next disabled"><span class="nav-dir">NEXT LOG →</span><span class="nav-title">// END OF TRANSMISSION</span></span>
+    <% } %>
+  </nav>
+</article>

@@ -1,0 +1,15 @@
+<section class="term-shell">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title"><span class="hash">//</span> CATEGORY: <%= page.category %></h2>
+      <p class="section-sub">分类检索结果 · 共 <%= page.posts.length %> 条</p>
+    </div>
+    <div class="section-deco" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+  <div class="log-list">
+    <% var base = ((page.current || 1) - 1) * (config.per_page || 10); var i = 0; page.posts.each(function(post){ %>
+      <%- partial('_partial/post-card', { post: post, idx: base + i + 1 }) %>
+    <% i++; }); %>
+  </div>
+  <%- partial('_partial/pagination') %>
+</section>
